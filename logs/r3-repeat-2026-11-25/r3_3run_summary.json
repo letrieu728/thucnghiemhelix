@@ -1,0 +1,718 @@
+{
+  "experiment": "R3-repeat (2026-11-25): 3-run analysis of the primary clean-vs-base comparison",
+  "design": "R3/DESIGN.md section 3 (pre-registered)",
+  "scope": "base + clean only, 30 primary tasks (held3+held4) x 3 runs = 180 cells. Held2 not in R3 scope; realtool not repeated.",
+  "runs": {
+    "o2": "O2 run (1st, 2026-11-20)",
+    "o1": "O1 repeat (2nd, 2026-11-20)",
+    "r3": "R3 repeat (3rd, 2026-11-25)"
+  },
+  "agreement": {
+    "base": {
+      "overall": {
+        "n_cells": 30,
+        "n_cells_scored_all_3_runs": 30,
+        "n_agree": 16,
+        "agreement_rate": 0.5333,
+        "n_flips": 14,
+        "flips": [
+          {
+            "task_id": "held3_002_missing_number",
+            "o2": "PASS",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_004_group_anagrams",
+            "o2": "PASS",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_005_top_k_frequent",
+            "o2": "PASS",
+            "o1": "PASS",
+            "r3": "FAIL"
+          },
+          {
+            "task_id": "held3_006_longest_substring_no_repeat",
+            "o2": "PASS",
+            "o1": "PASS",
+            "r3": "FAIL"
+          },
+          {
+            "task_id": "held3_007_container_most_water",
+            "o2": "PASS",
+            "o1": "PASS",
+            "r3": "FAIL"
+          },
+          {
+            "task_id": "held3_008_product_except_self",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_009_coin_change",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_010_house_robber",
+            "o2": "PASS",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_011_letter_combinations",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_012_min_window_substring",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_015_serialize_binary_tree",
+            "o2": "PASS",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held4_009_level_order",
+            "o2": "FAIL",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held4_013_max_path_sum",
+            "o2": "PASS",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held4_015_count_smaller",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "FAIL"
+          }
+        ],
+        "excluded_infra_cells": []
+      },
+      "cohorts": {
+        "held3": {
+          "n_cells": 15,
+          "n_cells_scored_all_3_runs": 15,
+          "n_agree": 4,
+          "agreement_rate": 0.2667,
+          "n_flips": 11,
+          "flips": [
+            {
+              "task_id": "held3_002_missing_number",
+              "o2": "PASS",
+              "o1": "FAIL",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_004_group_anagrams",
+              "o2": "PASS",
+              "o1": "FAIL",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_005_top_k_frequent",
+              "o2": "PASS",
+              "o1": "PASS",
+              "r3": "FAIL"
+            },
+            {
+              "task_id": "held3_006_longest_substring_no_repeat",
+              "o2": "PASS",
+              "o1": "PASS",
+              "r3": "FAIL"
+            },
+            {
+              "task_id": "held3_007_container_most_water",
+              "o2": "PASS",
+              "o1": "PASS",
+              "r3": "FAIL"
+            },
+            {
+              "task_id": "held3_008_product_except_self",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_009_coin_change",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_010_house_robber",
+              "o2": "PASS",
+              "o1": "FAIL",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_011_letter_combinations",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_012_min_window_substring",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_015_serialize_binary_tree",
+              "o2": "PASS",
+              "o1": "FAIL",
+              "r3": "PASS"
+            }
+          ],
+          "excluded_infra_cells": []
+        },
+        "held4": {
+          "n_cells": 15,
+          "n_cells_scored_all_3_runs": 15,
+          "n_agree": 12,
+          "agreement_rate": 0.8,
+          "n_flips": 3,
+          "flips": [
+            {
+              "task_id": "held4_009_level_order",
+              "o2": "FAIL",
+              "o1": "FAIL",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held4_013_max_path_sum",
+              "o2": "PASS",
+              "o1": "FAIL",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held4_015_count_smaller",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "FAIL"
+            }
+          ],
+          "excluded_infra_cells": []
+        }
+      }
+    },
+    "clean": {
+      "overall": {
+        "n_cells": 30,
+        "n_cells_scored_all_3_runs": 29,
+        "n_agree": 25,
+        "agreement_rate": 0.8621,
+        "n_flips": 4,
+        "flips": [
+          {
+            "task_id": "held3_011_letter_combinations",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_012_min_window_substring",
+            "o2": "FAIL",
+            "o1": "PASS",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held3_015_serialize_binary_tree",
+            "o2": "FAIL",
+            "o1": "FAIL",
+            "r3": "PASS"
+          },
+          {
+            "task_id": "held4_013_max_path_sum",
+            "o2": "FAIL",
+            "o1": "FAIL",
+            "r3": "PASS"
+          }
+        ],
+        "excluded_infra_cells": [
+          "held4_001_roman_to_integer"
+        ]
+      },
+      "cohorts": {
+        "held3": {
+          "n_cells": 15,
+          "n_cells_scored_all_3_runs": 15,
+          "n_agree": 12,
+          "agreement_rate": 0.8,
+          "n_flips": 3,
+          "flips": [
+            {
+              "task_id": "held3_011_letter_combinations",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_012_min_window_substring",
+              "o2": "FAIL",
+              "o1": "PASS",
+              "r3": "PASS"
+            },
+            {
+              "task_id": "held3_015_serialize_binary_tree",
+              "o2": "FAIL",
+              "o1": "FAIL",
+              "r3": "PASS"
+            }
+          ],
+          "excluded_infra_cells": []
+        },
+        "held4": {
+          "n_cells": 15,
+          "n_cells_scored_all_3_runs": 14,
+          "n_agree": 13,
+          "agreement_rate": 0.9286,
+          "n_flips": 1,
+          "flips": [
+            {
+              "task_id": "held4_013_max_path_sum",
+              "o2": "FAIL",
+              "o1": "FAIL",
+              "r3": "PASS"
+            }
+          ],
+          "excluded_infra_cells": [
+            "held4_001_roman_to_integer"
+          ]
+        }
+      }
+    }
+  },
+  "pooled_3run": {
+    "base": {
+      "cohorts": {
+        "held3": {
+          "k": 31,
+          "n": 45,
+          "rate": 0.6889,
+          "wilson95": [
+            0.5434,
+            0.8047
+          ],
+          "o2_pass": 10,
+          "o1_pass": 10,
+          "r3_pass": 11
+        },
+        "held4": {
+          "k": 34,
+          "n": 45,
+          "rate": 0.7556,
+          "wilson95": [
+            0.6133,
+            0.8576
+          ],
+          "o2_pass": 11,
+          "o1_pass": 11,
+          "r3_pass": 12
+        }
+      },
+      "primary_held3_held4": {
+        "k": 65,
+        "n": 90,
+        "rate": 0.7222,
+        "wilson95": [
+          0.622,
+          0.8042
+        ],
+        "o2_pass": 21,
+        "o1_pass": 21,
+        "r3_pass": 23
+      }
+    },
+    "clean": {
+      "cohorts": {
+        "held3": {
+          "k": 38,
+          "n": 45,
+          "rate": 0.8444,
+          "wilson95": [
+            0.7122,
+            0.9225
+          ],
+          "o2_pass": 11,
+          "o1_pass": 13,
+          "r3_pass": 14
+        },
+        "held4": {
+          "k": 39,
+          "n": 44,
+          "rate": 0.8864,
+          "wilson95": [
+            0.7602,
+            0.9505
+          ],
+          "o2_pass": 13,
+          "o1_pass": 13,
+          "r3_pass": 13
+        }
+      },
+      "primary_held3_held4": {
+        "k": 77,
+        "n": 89,
+        "rate": 0.8652,
+        "wilson95": [
+          0.779,
+          0.9212
+        ],
+        "o2_pass": 24,
+        "o1_pass": 26,
+        "r3_pass": 27
+      }
+    }
+  },
+  "mcnemar_per_run": {
+    "o2": {
+      "primary_30": {
+        "model_a": "base",
+        "model_b": "clean",
+        "paired_tasks": 30,
+        "excluded_pairs": [],
+        "gains_fail_to_pass": 5,
+        "losses_pass_to_fail": 2,
+        "same_pass": 19,
+        "same_fail": 4,
+        "exact_p_two_sided": 0.4531,
+        "flips": [
+          {
+            "task_id": "held3_008_product_except_self",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_009_coin_change",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_015_serialize_binary_tree",
+            "base_pass": true,
+            "clean_pass": false
+          },
+          {
+            "task_id": "held4_009_level_order",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_013_max_path_sum",
+            "base_pass": true,
+            "clean_pass": false
+          },
+          {
+            "task_id": "held4_014_candy",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_015_count_smaller",
+            "base_pass": false,
+            "clean_pass": true
+          }
+        ]
+      }
+    },
+    "o1": {
+      "primary_30": {
+        "model_a": "base",
+        "model_b": "clean",
+        "paired_tasks": 30,
+        "excluded_pairs": [],
+        "gains_fail_to_pass": 5,
+        "losses_pass_to_fail": 0,
+        "same_pass": 21,
+        "same_fail": 4,
+        "exact_p_two_sided": 0.0625,
+        "flips": [
+          {
+            "task_id": "held3_002_missing_number",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_004_group_anagrams",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_010_house_robber",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_009_level_order",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_014_candy",
+            "base_pass": false,
+            "clean_pass": true
+          }
+        ]
+      }
+    },
+    "r3": {
+      "primary_30": {
+        "model_a": "base",
+        "model_b": "clean",
+        "paired_tasks": 29,
+        "excluded_pairs": [
+          {
+            "task_id": "held4_001_roman_to_integer",
+            "reason": "infra_on_at_least_one_side",
+            "base": "PASS",
+            "clean": "INFRA"
+          }
+        ],
+        "gains_fail_to_pass": 5,
+        "losses_pass_to_fail": 0,
+        "same_pass": 22,
+        "same_fail": 2,
+        "exact_p_two_sided": 0.0625,
+        "flips": [
+          {
+            "task_id": "held3_005_top_k_frequent",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_006_longest_substring_no_repeat",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held3_007_container_most_water",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_014_candy",
+            "base_pass": false,
+            "clean_pass": true
+          },
+          {
+            "task_id": "held4_015_count_smaller",
+            "base_pass": false,
+            "clean_pass": true
+          }
+        ]
+      }
+    }
+  },
+  "mcnemar_pooled_exploratory": {
+    "label": "EXPLORATORY ONLY — replicate pairs (30+30+29 paired tasks; one pair excluded for INFRA), NOT independent tasks. Never used as main evidence for p < 0.05.",
+    "paired_pairs": 89,
+    "gains_fail_to_pass": 15,
+    "losses_pass_to_fail": 2,
+    "same_pass": 62,
+    "same_fail": 10,
+    "exact_p_two_sided": 0.0023
+  },
+  "base_drift": {
+    "n_tasks_compared": 30,
+    "n_cells_differing_across_3_runs": 14,
+    "o2_pass_30": 21,
+    "o1_pass_30": 21,
+    "r3_pass_30": 23,
+    "flips": [
+      {
+        "task_id": "held3_002_missing_number",
+        "o2": "PASS",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_004_group_anagrams",
+        "o2": "PASS",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_005_top_k_frequent",
+        "o2": "PASS",
+        "o1": "PASS",
+        "r3": "FAIL"
+      },
+      {
+        "task_id": "held3_006_longest_substring_no_repeat",
+        "o2": "PASS",
+        "o1": "PASS",
+        "r3": "FAIL"
+      },
+      {
+        "task_id": "held3_007_container_most_water",
+        "o2": "PASS",
+        "o1": "PASS",
+        "r3": "FAIL"
+      },
+      {
+        "task_id": "held3_008_product_except_self",
+        "o2": "FAIL",
+        "o1": "PASS",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_009_coin_change",
+        "o2": "FAIL",
+        "o1": "PASS",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_010_house_robber",
+        "o2": "PASS",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_011_letter_combinations",
+        "o2": "FAIL",
+        "o1": "PASS",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_012_min_window_substring",
+        "o2": "FAIL",
+        "o1": "PASS",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held3_015_serialize_binary_tree",
+        "o2": "PASS",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held4_009_level_order",
+        "o2": "FAIL",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held4_013_max_path_sum",
+        "o2": "PASS",
+        "o1": "FAIL",
+        "r3": "PASS"
+      },
+      {
+        "task_id": "held4_015_count_smaller",
+        "o2": "FAIL",
+        "o1": "PASS",
+        "r3": "FAIL"
+      }
+    ]
+  },
+  "verdict_reread": {
+    "o2_run": {
+      "c1_text_only_clean": 0,
+      "c1_text_only_clean_30": 0,
+      "c1_met": true,
+      "c2_clean_pass": 24,
+      "c2_clean_pass_30": 24,
+      "c2_clean_n_scored": 30,
+      "c2_base_pass": 21,
+      "c2_base_pass_30": 21,
+      "c2_base_n_scored": 30,
+      "c2_diff": 3,
+      "c2_met": true,
+      "clean_beats_base_by_ge_4": false
+    },
+    "o1_run": {
+      "c1_text_only_clean": 0,
+      "c1_text_only_clean_30": 0,
+      "c1_met": true,
+      "c2_clean_pass": 26,
+      "c2_clean_pass_30": 26,
+      "c2_clean_n_scored": 30,
+      "c2_base_pass": 21,
+      "c2_base_pass_30": 21,
+      "c2_base_n_scored": 30,
+      "c2_diff": 5,
+      "c2_met": true,
+      "clean_beats_base_by_ge_4": true
+    },
+    "r3_run": {
+      "c1_text_only_clean": 0,
+      "c1_text_only_clean_30": 0,
+      "c1_met": true,
+      "c2_clean_pass": 27,
+      "c2_clean_pass_30": 27,
+      "c2_clean_n_scored": 29,
+      "c2_base_pass": 23,
+      "c2_base_pass_30": 23,
+      "c2_base_n_scored": 30,
+      "c2_diff": 4,
+      "c2_met": true,
+      "clean_beats_base_by_ge_4": true
+    },
+    "c1_c2_hold_in_all_3_runs": true,
+    "reread": "phán quyết O2 ổn định qua 3 lượt",
+    "reversal_in_run3": false
+  },
+  "text_only_per_run": {
+    "base": {
+      "o2": {
+        "primary_30": 4,
+        "cohorts": {
+          "held3": 3,
+          "held4": 1
+        }
+      },
+      "o1": {
+        "primary_30": 4,
+        "cohorts": {
+          "held3": 2,
+          "held4": 2
+        }
+      },
+      "r3": {
+        "primary_30": 2,
+        "cohorts": {
+          "held3": 2,
+          "held4": 0
+        }
+      }
+    },
+    "clean": {
+      "o2": {
+        "primary_30": 0,
+        "cohorts": {
+          "held3": 0,
+          "held4": 0
+        }
+      },
+      "o1": {
+        "primary_30": 0,
+        "cohorts": {
+          "held3": 0,
+          "held4": 0
+        }
+      },
+      "r3": {
+        "primary_30": 0,
+        "cohorts": {
+          "held3": 0,
+          "held4": 0
+        }
+      }
+    }
+  }
+}
