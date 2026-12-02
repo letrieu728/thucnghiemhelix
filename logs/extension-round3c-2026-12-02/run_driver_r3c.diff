@@ -1,0 +1,17 @@
+2c2,9
+< """Round-3 driver copy (2026-12-02): minimal patched copy of the R3 driver
+---
+> """Round-3c driver copy (2026-12-02): identical to the round-3b copy
+> (run_driver.py in extension-round3b-2026-12-02/) EXCEPT MODEL_IDS +
+> --model choices gain "xfer2" -> helix-lora-xfer2 (fix-round adapter).
+> Protocol (CLI argv, scoring, classification order, health check, spend
+> guard, rerun semantics) unchanged. See ADDENDUM.md in
+> extension-round3c-2026-12-02/.
+> 
+> Round-3 driver copy (2026-12-02): minimal patched copy of the R3 driver
+63a71
+>     "xfer2": "helix-lora-xfer2",
+467c475
+<     parser.add_argument("--model", required=True, choices=["clean", "realtool", "base", "xfer"])
+---
+>     parser.add_argument("--model", required=True, choices=["clean", "realtool", "base", "xfer", "xfer2"])

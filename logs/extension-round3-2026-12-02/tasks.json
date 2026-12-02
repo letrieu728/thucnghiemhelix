@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "lcb_001_two_sum",
+    "title": "Two Sum with Indices",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `two_sum(nums: list[int], target: int) -> list[int]` that returns the indices of the two numbers in `nums` that add up to `target`. You may assume each input has exactly one solution and you may not use the same element twice. Return indices in ascending order.",
+    "test_cases": [
+      "assert two_sum([2, 7, 11, 15], 9) == [0, 1]",
+      "assert two_sum([3, 2, 4], 6) == [1, 2]",
+      "assert two_sum([3, 3], 6) == [0, 1]"
+    ]
+  },
+  {
+    "id": "lcb_002_valid_parentheses",
+    "title": "Valid Parentheses String with Wildcard",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `is_valid(s: str) -> bool` that checks if brackets are valid. The string can contain `()`, `[]`, `{}`, AND the wildcard character `'*'` which can be treated as a single `'('`, `')'`, or an empty string `\"\"`.",
+    "test_cases": [
+      "assert is_valid('()') == True",
+      "assert is_valid('(*)') == True",
+      "assert is_valid('(*))') == True",
+      "assert is_valid(')') == False",
+      "assert is_valid('(*(') == False",
+      "assert is_valid('(((******))') == True",
+      "assert is_valid('') == True"
+    ]
+  },
+  {
+    "id": "lcb_003_lru_cache",
+    "title": "LRU Cache Implementation with Eviction Return",
+    "difficulty": "medium",
+    "prompt": "Implement an LRU (Least Recently Used) cache class `LRUCache(capacity: int)` in Python with O(1) average-time `get(key)` and `put(key, value)` operations. `get` returns -1 if key does not exist. `put` inserts or updates the key; if inserting a new key causes capacity to be exceeded, evict the least recently used item AND return the evicted key. If no eviction occurred, `put` must return None.",
+    "test_cases": [
+      "cache = LRUCache(2)",
+      "assert cache.put(1, 1) is None",
+      "assert cache.put(2, 2) is None",
+      "assert cache.get(1) == 1",
+      "assert cache.put(3, 3) == 2",
+      "assert cache.get(2) == -1",
+      "assert cache.put(1, 10) is None",
+      "assert cache.get(1) == 10",
+      "assert cache.put(4, 4) == 3",
+      "assert cache.get(3) == -1",
+      "assert cache.get(4) == 4"
+    ]
+  },
+  {
+    "id": "lcb_004_reverse_linked_list",
+    "title": "Reverse a Linked List",
+    "difficulty": "easy",
+    "prompt": "Define a `ListNode` class with `val` and `next` attributes. Write a Python function `reverse_list(head: ListNode | None) -> ListNode | None` that reverses a singly linked list in-place and returns the new head.",
+    "test_cases": [
+      "class ListNode:",
+      "    def __init__(self, val=0, next=None): self.val=val; self.next=next",
+      "def to_list(node):",
+      "    r=[]",
+      "    while node: r.append(node.val); node=node.next",
+      "    return r",
+      "def make_list(vals):",
+      "    if not vals: return None",
+      "    h=ListNode(vals[0])",
+      "    c=h",
+      "    for v in vals[1:]: c.next=ListNode(v); c=c.next",
+      "    return h",
+      "assert to_list(reverse_list(make_list([1,2,3,4,5]))) == [5,4,3,2,1]",
+      "assert to_list(reverse_list(make_list([1,2]))) == [2,1]",
+      "assert reverse_list(None) is None"
+    ]
+  },
+  {
+    "id": "lcb_005_binary_search",
+    "title": "Binary Search",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `search(nums: list[int], target: int) -> int` that performs binary search on a sorted list `nums` and returns the index of `target`, or -1 if it is not found. Must run in O(log n) time.",
+    "test_cases": [
+      "assert search([-1, 0, 3, 5, 9, 12], 9) == 4",
+      "assert search([-1, 0, 3, 5, 9, 12], 2) == -1",
+      "assert search([5], 5) == 0",
+      "assert search([5], 3) == -1",
+      "assert search([], 1) == -1"
+    ]
+  },
+  {
+    "id": "lcb_006_max_subarray",
+    "title": "Maximum Subarray Sum and Slice",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `max_sub_array(nums: list[int]) -> tuple[int, list[int]]` that finds the contiguous subarray with the largest sum and returns a tuple `(max_sum, subarray)`. If `nums` is empty, return `(0, [])`.",
+    "test_cases": [
+      "assert max_sub_array([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == (6, [4, -1, 2, 1])",
+      "assert max_sub_array([1]) == (1, [1])",
+      "assert max_sub_array([5, 4, -1, 7, 8]) == (23, [5, 4, -1, 7, 8])",
+      "assert max_sub_array([-1, -2, -3]) == (-1, [-1])",
+      "assert max_sub_array([]) == (0, [])"
+    ]
+  },
+  {
+    "id": "lcb_007_climbing_stairs",
+    "title": "Climbing Stairs (DP)",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `climb_stairs(n: int) -> int` that returns the number of distinct ways to climb `n` stairs if you can take 1 or 2 steps at a time.",
+    "test_cases": [
+      "assert climb_stairs(1) == 1",
+      "assert climb_stairs(2) == 2",
+      "assert climb_stairs(3) == 3",
+      "assert climb_stairs(5) == 8",
+      "assert climb_stairs(10) == 89"
+    ]
+  },
+  {
+    "id": "lcb_008_merge_intervals",
+    "title": "Merge Overlapping Intervals with Count",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `merge(intervals: list[list[int]]) -> list[dict]` that merges all overlapping or touching intervals (e.g. `[1, 4]` and `[4, 5]` merge into `[1, 5]`). Return each merged interval as a dictionary `{'start': int, 'end': int, 'count': int}` where `'count'` is the count of original intervals that were merged into it. The result list must be sorted by `'start'`.",
+    "test_cases": [
+      "assert merge([[1,3],[2,6],[8,10],[15,18]]) == [{'start': 1, 'end': 6, 'count': 2}, {'start': 8, 'end': 10, 'count': 1}, {'start': 15, 'end': 18, 'count': 1}]",
+      "assert merge([[2,6],[1,3],[15,18],[8,10]]) == [{'start': 1, 'end': 6, 'count': 2}, {'start': 8, 'end': 10, 'count': 1}, {'start': 15, 'end': 18, 'count': 1}]",
+      "assert merge([[1,4],[4,5]]) == [{'start': 1, 'end': 5, 'count': 2}]",
+      "assert merge([]) == []"
+    ]
+  },
+  {
+    "id": "lcb_009_word_break",
+    "title": "Word Break Sentences (DP/Backtracking)",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `word_break(s: str, word_dict: list[str]) -> list[str]` that segments `s` into all possible valid space-separated sentences using words from `word_dict`. Return the list of sentences sorted in lexicographical order. If no valid sentence can be formed, return `[]`.",
+    "test_cases": [
+      "assert word_break('catsanddog', ['cat', 'cats', 'and', 'sand', 'dog']) == ['cat sand dog', 'cats and dog']",
+      "assert word_break('pineapplepenapple', ['apple', 'pen', 'applepen', 'pine', 'pineapple']) == ['pine apple pen apple', 'pine applepen apple', 'pineapple pen apple']",
+      "assert word_break('catsandog', ['cats', 'dog', 'sand', 'and', 'cat']) == []",
+      "assert word_break('', ['a']) == []"
+    ]
+  },
+  {
+    "id": "lcb_010_number_of_islands",
+    "title": "Number of Islands (BFS/DFS)",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `num_islands(grid: list[list[str]]) -> int` that counts the number of islands in a 2D binary grid. An island is a group of adjacent '1's (land) surrounded by '0's (water). Connections are 4-directional.",
+    "test_cases": [
+      "g1=[['1','1','1','1','0'],['1','1','0','1','0'],['1','1','0','0','0'],['0','0','0','0','0']]",
+      "assert num_islands(g1) == 1",
+      "g2=[['1','1','0','0','0'],['1','1','0','0','0'],['0','0','1','0','0'],['0','0','0','1','1']]",
+      "assert num_islands(g2) == 3",
+      "assert num_islands([]) == 0",
+      "assert num_islands([['0','0'],['0','0']]) == 0"
+    ]
+  },
+  {
+    "id": "lcb_011_trap_rain_water",
+    "title": "Trapping Rain Water",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `trap(height: list[int]) -> int` that computes how much rain water is trapped after raining, given an elevation map where each element is the height of a bar of width 1. Return 0 if no water is trapped or if the input is empty.",
+    "test_cases": [
+      "assert trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6",
+      "assert trap([4, 2, 0, 3, 2, 5]) == 9",
+      "assert trap([]) == 0",
+      "assert trap([1]) == 0",
+      "assert trap([5, 4, 3, 2, 1]) == 0",
+      "assert trap([2, 0, 2]) == 2",
+      "assert trap([3, 0, 0, 2, 0, 4]) == 10"
+    ]
+  },
+  {
+    "id": "lcb_012_can_finish_courses",
+    "title": "Course Schedule (Cycle Detection)",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool` that returns True if all courses can be finished. Each prerequisite `[a, b]` means course `b` must be taken before course `a`. Return False if the prerequisites contain a cycle that makes completion impossible.",
+    "test_cases": [
+      "assert can_finish(2, [[1, 0]]) == True",
+      "assert can_finish(2, [[1, 0], [0, 1]]) == False",
+      "assert can_finish(4, [[1, 0], [2, 0], [3, 1], [3, 2]]) == True",
+      "assert can_finish(3, [[0, 1], [1, 2], [2, 0]]) == False",
+      "assert can_finish(1, []) == True",
+      "assert can_finish(5, []) == True",
+      "assert can_finish(3, [[1, 0], [2, 1]]) == True"
+    ]
+  },
+  {
+    "id": "lcb_013_longest_palindromic_substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `longest_palindrome(s: str) -> str` that returns the longest palindromic substring of `s`. If several palindromic substrings share the maximum length, return the one with the smallest starting index. Return an empty string if `s` is empty.",
+    "test_cases": [
+      "assert longest_palindrome('babad') == 'bab'",
+      "assert longest_palindrome('cbbd') == 'bb'",
+      "assert longest_palindrome('') == ''",
+      "assert longest_palindrome('a') == 'a'",
+      "assert longest_palindrome('ac') == 'a'",
+      "assert longest_palindrome('racecar') == 'racecar'",
+      "assert longest_palindrome('abacdfgdcaba') == 'aba'",
+      "assert longest_palindrome('forgeeksskeegfor') == 'geeksskeeg'"
+    ]
+  },
+  {
+    "id": "lcb_014_daily_temperatures",
+    "title": "Daily Temperatures",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `daily_temperatures(temperatures: list[int]) -> list[int]` that returns a list `answer` where `answer[i]` is the number of days to wait after day `i` for a warmer temperature. If there is no warmer day in the future, `answer[i]` is 0.",
+    "test_cases": [
+      "assert daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]",
+      "assert daily_temperatures([30, 40, 50, 60]) == [1, 1, 1, 0]",
+      "assert daily_temperatures([30, 60, 90]) == [1, 1, 0]",
+      "assert daily_temperatures([90, 80, 70]) == [0, 0, 0]",
+      "assert daily_temperatures([]) == []",
+      "assert daily_temperatures([50]) == [0]"
+    ]
+  },
+  {
+    "id": "lcb_015_word_search",
+    "title": "Word Search in Grid",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `exist(board: list[list[str]], word: str) -> bool` that returns True if `word` can be constructed from sequentially adjacent cells (up, down, left, right) of `board`, where each cell may be used at most once. The word is non-empty.",
+    "test_cases": [
+      "assert exist([['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], 'ABCCED') == True",
+      "assert exist([['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], 'SEE') == True",
+      "assert exist([['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], 'ABCB') == False",
+      "assert exist([['A']], 'A') == True",
+      "assert exist([['A']], 'B') == False",
+      "assert exist([['A', 'A'], ['A', 'A']], 'AAAAA') == False"
+    ]
+  },
+  {
+    "id": "lcb_016_partition_equal_subset",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `can_partition(nums: list[int]) -> bool` that returns True if `nums` can be partitioned into two subsets with equal sums. Return True if `nums` is empty (both subsets are empty).",
+    "test_cases": [
+      "assert can_partition([1, 5, 11, 5]) == True",
+      "assert can_partition([1, 2, 3, 5]) == False",
+      "assert can_partition([]) == True",
+      "assert can_partition([2]) == False",
+      "assert can_partition([1, 1]) == True",
+      "assert can_partition([3, 3, 3, 4, 5]) == True",
+      "assert can_partition([1, 2, 5]) == False"
+    ]
+  },
+  {
+    "id": "lcb_017_merge_k_sorted_lists",
+    "title": "Merge K Sorted Linked Lists",
+    "difficulty": "medium",
+    "prompt": "Define a `ListNode` class with `val` and `next` attributes. Write a Python function `merge_k_lists(lists: list) -> object` that merges `k` sorted linked lists into one sorted linked list and returns its head. An empty input list, or a list containing only `None`, must return `None`.",
+    "test_cases": [
+      "class ListNode:",
+      "    def __init__(self, val=0, next=None): self.val=val; self.next=next",
+      "def to_list(node):",
+      "    r=[]",
+      "    while node: r.append(node.val); node=node.next",
+      "    return r",
+      "def make_list(vals):",
+      "    if not vals: return None",
+      "    h=ListNode(vals[0])",
+      "    c=h",
+      "    for v in vals[1:]: c.next=ListNode(v); c=c.next",
+      "    return h",
+      "assert to_list(merge_k_lists([make_list([1, 4, 5]), make_list([1, 3, 4]), make_list([2, 6])])) == [1, 1, 2, 3, 4, 4, 5, 6]",
+      "assert merge_k_lists([]) is None",
+      "assert merge_k_lists([None, None]) is None",
+      "assert to_list(merge_k_lists([make_list([]), make_list([0])])) == [0]",
+      "assert to_list(merge_k_lists([make_list([5])])) == [5]"
+    ]
+  },
+  {
+    "id": "lcb_018_decode_string",
+    "title": "Decode Nested String",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `decode_string(s: str) -> str` that decodes an encoded string. The encoding rule is `k[encoded_string]`, where `encoded_string` is repeated exactly `k` times; `k` is a positive integer that may have multiple digits, and encodings may be nested. Plain letters outside brackets are kept as-is.",
+    "test_cases": [
+      "assert decode_string('3[a]2[bc]') == 'aaabcbc'",
+      "assert decode_string('3[a2[c]]') == 'accaccacc'",
+      "assert decode_string('2[abc]3[cd]ef') == 'abcabccdcdcdef'",
+      "assert decode_string('') == ''",
+      "assert decode_string('abc') == 'abc'",
+      "assert decode_string('10[a]') == 'a' * 10",
+      "assert decode_string('2[3[a]b]') == 'aaabaaab'"
+    ]
+  },
+  {
+    "id": "lcb_019_permutations_unique",
+    "title": "Unique Permutations",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `permute_unique(nums: list[int]) -> list[list[int]]` that returns all unique permutations of `nums` (which may contain duplicates), sorted in lexicographical order. For an empty input, return `[[]]`.",
+    "test_cases": [
+      "assert permute_unique([1, 1, 2]) == [[1, 1, 2], [1, 2, 1], [2, 1, 1]]",
+      "assert permute_unique([1, 2, 3]) == [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+      "assert permute_unique([1]) == [[1]]",
+      "assert permute_unique([]) == [[]]",
+      "assert permute_unique([2, 2, 2]) == [[2, 2, 2]]"
+    ]
+  },
+  {
+    "id": "lcb_020_min_jumps",
+    "title": "Jump Game II (Minimum Jumps)",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `jump(nums: list[int]) -> int` that returns the minimum number of jumps needed to reach the last index, where `nums[i]` is the maximum jump length from index `i`. Return -1 if the last index cannot be reached, and 0 if `nums` has 0 or 1 element.",
+    "test_cases": [
+      "assert jump([2, 3, 1, 1, 4]) == 2",
+      "assert jump([2, 3, 0, 1, 4]) == 2",
+      "assert jump([0]) == 0",
+      "assert jump([]) == 0",
+      "assert jump([3, 2, 1, 0, 4]) == -1",
+      "assert jump([1, 1, 1, 1]) == 3",
+      "assert jump([1, 2, 3]) == 2",
+      "assert jump([0, 1]) == -1"
+    ]
+  },
+  {
+    "id": "held2_001_edit_distance",
+    "title": "Edit Distance",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `min_distance(word1: str, word2: str) -> int` that returns the minimum number of operations (insert, delete, or replace one character) required to convert `word1` into `word2`.",
+    "test_cases": [
+      "assert min_distance('horse', 'ros') == 3",
+      "assert min_distance('intention', 'execution') == 5",
+      "assert min_distance('', 'abc') == 3",
+      "assert min_distance('abc', '') == 3",
+      "assert min_distance('', '') == 0",
+      "assert min_distance('a', 'a') == 0",
+      "assert min_distance('kitten', 'sitting') == 3",
+      "assert min_distance('flaw', 'lawn') == 2"
+    ]
+  },
+  {
+    "id": "held2_002_regex_match",
+    "title": "Regular Expression Matching",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `is_match(s: str, p: str) -> bool` that implements regular expression matching with support for '.' (matches any single character) and '*' (matches zero or more of the preceding element). The matching must cover the entire input string `s`.",
+    "test_cases": [
+      "assert is_match('aa', 'a') == False",
+      "assert is_match('aa', 'a*') == True",
+      "assert is_match('ab', '.*') == True",
+      "assert is_match('aab', 'c*a*b') == True",
+      "assert is_match('mississippi', 'mis*is*p*.') == False",
+      "assert is_match('', '.*') == True",
+      "assert is_match('ab', '.*c') == False",
+      "assert is_match('aaa', 'a*a') == True",
+      "assert is_match('ab', 'a*b') == True",
+      "assert is_match('a', 'ab*') == True"
+    ]
+  },
+  {
+    "id": "held2_003_n_queens_count",
+    "title": "N-Queens Count",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `total_n_queens(n: int) -> int` that returns the number of distinct solutions to the n-queens puzzle: place `n` queens on an `n x n` chessboard so that no two queens attack each other.",
+    "test_cases": [
+      "assert total_n_queens(1) == 1",
+      "assert total_n_queens(2) == 0",
+      "assert total_n_queens(3) == 0",
+      "assert total_n_queens(4) == 2",
+      "assert total_n_queens(5) == 10",
+      "assert total_n_queens(8) == 92",
+      "assert total_n_queens(9) == 352"
+    ]
+  },
+  {
+    "id": "held2_004_number_of_lis",
+    "title": "Number of Longest Increasing Subsequences",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `find_number_of_lis(nums: list[int]) -> int` that returns the number of longest increasing subsequences in `nums`. Return 0 if `nums` is empty.",
+    "test_cases": [
+      "assert find_number_of_lis([1, 3, 5, 4, 7]) == 2",
+      "assert find_number_of_lis([2, 2, 2]) == 3",
+      "assert find_number_of_lis([1, 2, 4, 3, 5, 4, 7, 2]) == 3",
+      "assert find_number_of_lis([]) == 0",
+      "assert find_number_of_lis([1]) == 1",
+      "assert find_number_of_lis([1, 2, 3]) == 1",
+      "assert find_number_of_lis([3, 2, 1]) == 3"
+    ]
+  },
+  {
+    "id": "held2_005_word_ladder",
+    "title": "Word Ladder Length",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `ladder_length(begin_word: str, end_word: str, word_list: list[str]) -> int` that returns the number of words in the shortest transformation sequence from `begin_word` to `end_word`, changing exactly one letter at a time, where every intermediate word must be in `word_list`. Return 0 if no such sequence exists. The count includes both `begin_word` and `end_word`.",
+    "test_cases": [
+      "assert ladder_length('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']) == 5",
+      "assert ladder_length('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log']) == 0",
+      "assert ladder_length('a', 'c', ['a', 'b', 'c']) == 2",
+      "assert ladder_length('hot', 'dog', ['hot', 'dog']) == 0",
+      "assert ladder_length('hot', 'dog', ['hot', 'dog', 'dot']) == 3",
+      "assert ladder_length('red', 'tax', ['ted', 'tex', 'red', 'tax', 'tad', 'den', 'rex', 'pee']) == 4"
+    ]
+  },
+  {
+    "id": "held2_006_sliding_window_max",
+    "title": "Sliding Window Maximum",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `max_sliding_window(nums: list[int], k: int) -> list[int]` that returns the maximum of each sliding window of size `k` as it moves from left to right. Return an empty list if `nums` is empty.",
+    "test_cases": [
+      "assert max_sliding_window([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]",
+      "assert max_sliding_window([1], 1) == [1]",
+      "assert max_sliding_window([1, -1], 1) == [1, -1]",
+      "assert max_sliding_window([9, 11], 2) == [11]",
+      "assert max_sliding_window([4, -2], 2) == [4]",
+      "assert max_sliding_window([1, 3, 1, 2, 0, 5], 3) == [3, 3, 2, 5]",
+      "assert max_sliding_window([], 1) == []",
+      "assert max_sliding_window([7, 2, 4], 3) == [7]"
+    ]
+  },
+  {
+    "id": "held2_007_course_order",
+    "title": "Course Schedule II (Valid Order)",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `find_order(num_courses: int, prerequisites: list[list[int]]) -> list[int]` that returns any valid order in which all courses can be taken. Each prerequisite `[a, b]` means course `b` must be taken before course `a`. Return an empty list if no valid order exists (a cycle).",
+    "test_cases": [
+      "def _valid(order, n, pre):",
+      "    if sorted(order) != list(range(n)): return False",
+      "    pos = {c: i for i, c in enumerate(order)}",
+      "    return all(pos[b] < pos[a] for a, b in pre)",
+      "assert _valid(find_order(2, [[1, 0]]), 2, [[1, 0]])",
+      "assert find_order(2, [[1, 0], [0, 1]]) == []",
+      "assert _valid(find_order(4, [[1, 0], [2, 0], [3, 1], [3, 2]]), 4, [[1, 0], [2, 0], [3, 1], [3, 2]])",
+      "assert find_order(1, []) == [0]",
+      "assert _valid(find_order(3, []), 3, [])",
+      "assert find_order(3, [[0, 1], [1, 2], [2, 0]]) == []"
+    ]
+  },
+  {
+    "id": "held2_008_median_finder",
+    "title": "Find Median from Data Stream",
+    "difficulty": "hard",
+    "prompt": "Implement a class `MedianFinder` in Python with methods `add_num(num: int) -> None` (adds a number to the data stream) and `find_median() -> float` (returns the median of all numbers added so far). `find_median` is only called when at least one number has been added.",
+    "test_cases": [
+      "m = MedianFinder(); m.add_num(1); m.add_num(2); assert m.find_median() == 1.5",
+      "m = MedianFinder(); m.add_num(1); m.add_num(2); m.add_num(3); assert m.find_median() == 2.0",
+      "m = MedianFinder(); m.add_num(-1); m.add_num(-2); assert m.find_median() == -1.5",
+      "m = MedianFinder(); [m.add_num(x) for x in [1, 2, 3, 4, 5]]; assert m.find_median() == 3.0",
+      "m = MedianFinder(); m.add_num(5); assert m.find_median() == 5.0; m.add_num(5); assert m.find_median() == 5.0",
+      "m = MedianFinder(); [m.add_num(x) for x in [10, 0, 5, 5]]; assert m.find_median() == 5.0"
+    ]
+  },
+  {
+    "id": "held2_009_next_permutation",
+    "title": "Next Permutation",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `next_permutation(nums: list[int]) -> list[int]` that returns the next lexicographically greater permutation of `nums` as a new list (the input list must not be modified). If no greater permutation exists, return the smallest permutation (sorted ascending).",
+    "test_cases": [
+      "assert next_permutation([1, 2, 3]) == [1, 3, 2]",
+      "assert next_permutation([3, 2, 1]) == [1, 2, 3]",
+      "assert next_permutation([1, 1, 5]) == [1, 5, 1]",
+      "assert next_permutation([1]) == [1]",
+      "assert next_permutation([]) == []",
+      "assert next_permutation([1, 3, 2]) == [2, 1, 3]",
+      "assert next_permutation([2, 1, 3]) == [2, 3, 1]",
+      "a = [1, 2, 3]; next_permutation(a); assert a == [1, 2, 3]"
+    ]
+  },
+  {
+    "id": "held2_010_three_sum",
+    "title": "3Sum",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `three_sum(nums: list[int]) -> list[list[int]]` that returns all unique triplets `[a, b, c]` with `a + b + c == 0`. Each triplet must be in ascending order, and the returned list must be sorted in lexicographical order.",
+    "test_cases": [
+      "assert three_sum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]",
+      "assert three_sum([0, 0, 0]) == [[0, 0, 0]]",
+      "assert three_sum([]) == []",
+      "assert three_sum([0, 1, 1]) == []",
+      "assert three_sum([-2, 0, 1, 1, 2]) == [[-2, 0, 2], [-2, 1, 1]]",
+      "assert three_sum([-1, 0, 1, 0]) == [[-1, 0, 1]]"
+    ]
+  },
+  {
+    "id": "held2_011_valid_sudoku",
+    "title": "Valid Sudoku",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `is_valid_sudoku(board: list[list[str]]) -> bool` that returns True if a 9x9 Sudoku board is valid: each row, each column, and each of the nine 3x3 sub-boxes must contain the digits '1'-'9' without repetition. Empty cells are '.' and are ignored. A partially filled board can be valid.",
+    "test_cases": [
+      "valid_board = [['5', '3', '.', '.', '7', '.', '.', '.', '.'], ['6', '.', '.', '1', '9', '5', '.', '.', '.'], ['.', '9', '8', '.', '.', '.', '.', '6', '.'], ['8', '.', '.', '.', '6', '.', '.', '.', '3'], ['4', '.', '.', '8', '.', '3', '.', '.', '1'], ['7', '.', '.', '.', '2', '.', '.', '.', '6'], ['.', '6', '.', '.', '.', '.', '2', '8', '.'], ['.', '.', '.', '4', '1', '9', '.', '.', '5'], ['.', '.', '.', '.', '8', '.', '.', '7', '9']]",
+      "assert is_valid_sudoku(valid_board) == True",
+      "b2 = [r[:] for r in valid_board]; b2[0][2] = '5'; assert is_valid_sudoku(b2) == False",
+      "b3 = [r[:] for r in valid_board]; b3[1][0] = '5'; assert is_valid_sudoku(b3) == False",
+      "b4 = [r[:] for r in valid_board]; b4[1][1] = '5'; assert is_valid_sudoku(b4) == False",
+      "assert is_valid_sudoku([['.'] * 9 for _ in range(9)]) == True",
+      "b6 = [['.'] * 9 for _ in range(9)]; b6[0][0] = '9'; b6[8][8] = '9'; assert is_valid_sudoku(b6) == True"
+    ]
+  },
+  {
+    "id": "held2_012_gas_station",
+    "title": "Gas Station Circuit",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `can_complete_circuit(gas: list[int], cost: list[int]) -> int` that returns the starting gas station index from which a car can complete the full circuit, or -1 if it is impossible. The car starts with an empty tank; at station `i` it gains `gas[i]` fuel and spends `cost[i]` fuel to reach station `i+1` (circularly). If a solution exists it is unique.",
+    "test_cases": [
+      "assert can_complete_circuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]) == 3",
+      "assert can_complete_circuit([2, 3, 4], [3, 4, 3]) == -1",
+      "assert can_complete_circuit([5], [4]) == 0",
+      "assert can_complete_circuit([4], [5]) == -1",
+      "assert can_complete_circuit([3, 1, 1], [1, 2, 2]) == 0",
+      "assert can_complete_circuit([1, 2], [2, 1]) == 1"
+    ]
+  },
+  {
+    "id": "held2_013_decode_ways",
+    "title": "Decode Ways",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `num_decodings(s: str) -> int` that returns the number of ways to decode a non-empty string of digits `s`, where '1' to '26' map to letters 'A' to 'Z'. A '0' cannot be decoded on its own; it is only valid as part of '10' or '20'.",
+    "test_cases": [
+      "assert num_decodings('12') == 2",
+      "assert num_decodings('226') == 3",
+      "assert num_decodings('06') == 0",
+      "assert num_decodings('0') == 0",
+      "assert num_decodings('10') == 1",
+      "assert num_decodings('11106') == 2",
+      "assert num_decodings('27') == 1",
+      "assert num_decodings('101') == 1",
+      "assert num_decodings('100') == 0",
+      "assert num_decodings('110') == 1"
+    ]
+  },
+  {
+    "id": "held2_014_rotten_oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `oranges_rotting(grid: list[list[int]]) -> int` that returns the minimum number of minutes until no cell has a fresh orange. Cells are 0 (empty), 1 (fresh), or 2 (rotten). Every minute, each fresh orange adjacent (4-directional) to a rotten orange becomes rotten. Return -1 if some fresh orange can never rot, and 0 if there are no fresh oranges initially.",
+    "test_cases": [
+      "assert oranges_rotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]]) == 4",
+      "assert oranges_rotting([[2, 1, 1], [0, 1, 1], [1, 0, 1]]) == -1",
+      "assert oranges_rotting([[0, 2]]) == 0",
+      "assert oranges_rotting([[1]]) == -1",
+      "assert oranges_rotting([[0, 0], [0, 0]]) == 0",
+      "assert oranges_rotting([[2, 2], [1, 1], [0, 0], [2, 0]]) == 1"
+    ]
+  },
+  {
+    "id": "held2_015_longest_consecutive",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `longest_consecutive(nums: list[int]) -> int` that returns the length of the longest consecutive integer sequence in `nums`. Return 0 if `nums` is empty.",
+    "test_cases": [
+      "assert longest_consecutive([100, 4, 200, 1, 3, 2]) == 4",
+      "assert longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]) == 9",
+      "assert longest_consecutive([]) == 0",
+      "assert longest_consecutive([1, 2, 0, 1]) == 3",
+      "assert longest_consecutive([9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]) == 7",
+      "assert longest_consecutive([5]) == 1",
+      "assert longest_consecutive([1, 1, 1]) == 1"
+    ]
+  },
+  {
+    "difficulty": "easy",
+    "id": "held3_001_valid_anagram",
+    "prompt": "Write a Python function `is_anagram(s: str, t: str) -> bool` that returns True if `t` is an anagram of `s`, and False otherwise. An anagram is a rearrangement of exactly the same letters with the same multiplicities. Both strings consist only of lowercase English letters.",
+    "test_cases": [
+      "assert is_anagram(\"anagram\", \"nagaram\") is True",
+      "assert is_anagram(\"rat\", \"car\") is False",
+      "assert is_anagram(\"\", \"\") is True",
+      "assert is_anagram(\"a\", \"a\") is True",
+      "assert is_anagram(\"ab\", \"a\") is False",
+      "assert is_anagram(\"aab\", \"abb\") is False",
+      "assert is_anagram(\"aabbcc\", \"abcabc\") is True",
+      "assert is_anagram(\"abc\", \"abcd\") is False"
+    ],
+    "title": "Valid Anagram"
+  },
+  {
+    "difficulty": "easy",
+    "id": "held3_002_missing_number",
+    "prompt": "Write a Python function `missing_number(nums: list[int]) -> int` that finds the single number missing from the range [0, n]. The input `nums` contains n distinct integers, each in the range [0, n]. Return the missing integer.",
+    "test_cases": [
+      "assert missing_number([3, 0, 1]) == 2",
+      "assert missing_number([0, 1]) == 2",
+      "assert missing_number([9, 6, 4, 2, 3, 5, 7, 0, 1]) == 8",
+      "assert missing_number([0]) == 1",
+      "assert missing_number([1]) == 0",
+      "assert missing_number([]) == 0",
+      "assert missing_number([1, 2, 3, 4, 5]) == 0"
+    ],
+    "title": "Missing Number"
+  },
+  {
+    "difficulty": "easy",
+    "id": "held3_003_majority_element",
+    "prompt": "Write a Python function `majority_element(nums: list[int]) -> int` that returns the majority element: the element that appears more than len(nums) // 2 times. You may assume a majority element always exists and the input is non-empty.",
+    "test_cases": [
+      "assert majority_element([3, 2, 3]) == 3",
+      "assert majority_element([2, 2, 1, 1, 1, 2, 2]) == 2",
+      "assert majority_element([1]) == 1",
+      "assert majority_element([1, 1, 1, 2, 2]) == 1",
+      "assert majority_element([2, 2, 1, 1, 1]) == 1",
+      "assert majority_element([5, 5, 5, 1, 2, 3, 5]) == 5"
+    ],
+    "title": "Majority Element"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_004_group_anagrams",
+    "prompt": "Write a Python function `group_anagrams(strs: list[str]) -> list[list[str]]` that groups the input strings so that all anagrams (same letters with the same multiplicities) are in the same group. The order of the groups and the order of strings within each group do not matter. All strings consist only of lowercase English letters.",
+    "test_cases": [
+      "assert sorted([sorted(g) for g in group_anagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"])]) == [[\"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]",
+      "assert sorted([sorted(g) for g in group_anagrams([\"\"])]) == [[\"\"]]",
+      "assert sorted([sorted(g) for g in group_anagrams([\"a\"])]) == [[\"a\"]]",
+      "assert sorted([sorted(g) for g in group_anagrams([\"ab\", \"ba\", \"abc\", \"cba\", \"b\"])]) == [[\"ab\", \"ba\"], [\"abc\", \"cba\"], [\"b\"]]",
+      "assert sorted([sorted(g) for g in group_anagrams([])]) == []",
+      "assert sorted([sorted(g) for g in group_anagrams([\"aa\", \"aa\", \"a\"])]) == [[\"a\"], [\"aa\", \"aa\"]]"
+    ],
+    "title": "Group Anagrams"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_005_top_k_frequent",
+    "prompt": "Write a Python function `top_k_frequent(nums: list[int], k: int) -> list[int]` that returns the k most frequent elements. The order of the returned elements does not matter. You may assume the answer is unique up to ties: when several elements share the same frequency at the cutoff, any of them may be returned as long as the returned list has exactly k elements with the highest frequencies. 1 <= k <= number of distinct elements.",
+    "test_cases": [
+      "assert set(top_k_frequent([1, 1, 1, 2, 2, 3], 2)) == {1, 2}",
+      "assert set(top_k_frequent([1], 1)) == {1}",
+      "assert set(top_k_frequent([4, 4, 4, 6, 6, 1, 1, 1], 2)) == {4, 1}",
+      "assert set(top_k_frequent([3, 1, 1, 1, 2, 2], 2)) == {1, 2}",
+      "assert set(top_k_frequent([5, 5, 5, 5], 1)) == {5}",
+      "r = top_k_frequent([1, 2, 3, 4], 2); assert len(r) == 2 and set(r) <= {1, 2, 3, 4}",
+      "assert set(top_k_frequent([1, 1, 2, 2, 3, 3, 3], 1)) == {3}"
+    ],
+    "title": "Top K Frequent Elements"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_006_longest_substring_no_repeat",
+    "prompt": "Write a Python function `length_of_longest_substring(s: str) -> int` that returns the length of the longest substring of `s` that contains no repeating characters.",
+    "test_cases": [
+      "assert length_of_longest_substring(\"abcabcbb\") == 3",
+      "assert length_of_longest_substring(\"bbbbb\") == 1",
+      "assert length_of_longest_substring(\"pwwkew\") == 3",
+      "assert length_of_longest_substring(\"\") == 0",
+      "assert length_of_longest_substring(\"abcdef\") == 6",
+      "assert length_of_longest_substring(\"abba\") == 2",
+      "assert length_of_longest_substring(\"dvdf\") == 3",
+      "assert length_of_longest_substring(\"aab\") == 2"
+    ],
+    "title": "Longest Substring Without Repeating Characters"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_007_container_most_water",
+    "prompt": "Write a Python function `max_area(height: list[int]) -> int` that, given an array of non-negative integers representing vertical lines at positions 0..n-1, returns the maximum amount of water a container can hold. The container is formed by two lines and the x-axis; its area is min(height[i], height[j]) * (j - i) for i < j.",
+    "test_cases": [
+      "assert max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49",
+      "assert max_area([1, 1]) == 1",
+      "assert max_area([4, 3, 2, 1, 4]) == 16",
+      "assert max_area([1, 2, 1]) == 2",
+      "assert max_area([2, 3, 10, 5, 7, 8, 9]) == 36",
+      "assert max_area([0, 2, 0]) == 0",
+      "assert max_area([3, 3, 3, 3]) == 9"
+    ],
+    "title": "Container With Most Water"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_008_product_except_self",
+    "prompt": "Write a Python function `product_except_self(nums: list[int]) -> list[int]` that returns a list `answer` where answer[i] is the product of all elements of `nums` except nums[i]. Do NOT use division. The input has at least one element.",
+    "test_cases": [
+      "assert product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]",
+      "assert product_except_self([-1, 1, 0, -3, 3]) == [0, 0, 9, 0, 0]",
+      "assert product_except_self([1, 2, 0, 4]) == [0, 0, 8, 0]",
+      "assert product_except_self([5]) == [1]",
+      "assert product_except_self([0, 0]) == [0, 0]",
+      "assert product_except_self([2, 3]) == [3, 2]",
+      "assert product_except_self([-2, -3, 4]) == [-12, -8, 6]"
+    ],
+    "title": "Product of Array Except Self"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_009_coin_change",
+    "prompt": "Write a Python function `coin_change(coins: list[int], amount: int) -> int` that returns the minimum number of coins needed to make up `amount`, using any number of coins of the given denominations. If the amount cannot be made up, return -1. You may assume each denomination is a positive integer and amount is a non-negative integer.",
+    "test_cases": [
+      "assert coin_change([1, 2, 5], 11) == 3",
+      "assert coin_change([2], 3) == -1",
+      "assert coin_change([1], 0) == 0",
+      "assert coin_change([1, 2, 5], 0) == 0",
+      "assert coin_change([2, 5, 10], 1) == -1",
+      "assert coin_change([1, 3, 4], 6) == 2",
+      "assert coin_change([186, 419, 83, 408], 6249) == 20",
+      "assert coin_change([2], 4) == 2"
+    ],
+    "title": "Coin Change"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_010_house_robber",
+    "prompt": "Write a Python function `rob(nums: list[int]) -> int` that returns the maximum amount of money that can be robbed from houses arranged in a line, where nums[i] is the money in house i and no two adjacent houses may be robbed. All amounts are non-negative integers; the input may be empty.",
+    "test_cases": [
+      "assert rob([1, 2, 3, 1]) == 4",
+      "assert rob([2, 7, 9, 3, 1]) == 12",
+      "assert rob([]) == 0",
+      "assert rob([5]) == 5",
+      "assert rob([2, 1, 1, 2]) == 4",
+      "assert rob([1, 3, 1, 3, 100]) == 103",
+      "assert rob([0, 0, 0]) == 0"
+    ],
+    "title": "House Robber"
+  },
+  {
+    "difficulty": "medium",
+    "id": "held3_011_letter_combinations",
+    "prompt": "Write a Python function `letter_combinations(digits: str) -> list[str]` that returns all possible letter combinations that the digit string could represent, using the standard telephone keypad mapping: 2->abc, 3->def, 4->ghi, 5->jkl, 6->mno, 7->pqrs, 8->tuv, 9->wxyz. The order of the returned combinations does not matter. The input contains only digits 2-9, or is empty; an empty input returns an empty list.",
+    "test_cases": [
+      "assert sorted(letter_combinations(\"23\")) == sorted([\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"])",
+      "assert letter_combinations(\"\") == []",
+      "assert sorted(letter_combinations(\"2\")) == [\"a\", \"b\", \"c\"]",
+      "assert sorted(letter_combinations(\"7\")) == [\"p\", \"q\", \"r\", \"s\"]",
+      "assert sorted(letter_combinations(\"22\")) == sorted([\"aa\", \"ab\", \"ac\", \"ba\", \"bb\", \"bc\", \"ca\", \"cb\", \"cc\"])",
+      "assert sorted(letter_combinations(\"9\")) == [\"w\", \"x\", \"y\", \"z\"]"
+    ],
+    "title": "Letter Combinations of a Phone Number"
+  },
+  {
+    "difficulty": "hard",
+    "id": "held3_012_min_window_substring",
+    "prompt": "Write a Python function `min_window(s: str, t: str) -> str` that returns the shortest substring of `s` containing all characters of `t`, including duplicates (i.e. the substring must contain at least as many copies of each character as `t` does). If no such substring exists, return the empty string.",
+    "test_cases": [
+      "assert min_window(\"ADOBECODEBANC\", \"ABC\") == \"BANC\"",
+      "assert min_window(\"a\", \"a\") == \"a\"",
+      "assert min_window(\"a\", \"aa\") == \"\"",
+      "assert min_window(\"ab\", \"b\") == \"b\"",
+      "assert min_window(\"aaabbb\", \"ab\") == \"ab\"",
+      "assert min_window(\"abc\", \"cba\") == \"abc\"",
+      "assert min_window(\"abca\", \"ac\") == \"ca\"",
+      "assert min_window(\"bba\", \"ab\") == \"ba\"",
+      "assert min_window(\"abc\", \"d\") == \"\"",
+      "assert min_window(\"\", \"a\") == \"\""
+    ],
+    "title": "Minimum Window Substring"
+  },
+  {
+    "difficulty": "hard",
+    "id": "held3_013_burst_balloons",
+    "prompt": "Write a Python function `max_coins(nums: list[int]) -> int` that returns the maximum number of coins obtainable by bursting all balloons. Bursting balloon i yields nums[left] * nums[i] * nums[right] coins, where left and right are the nearest unburst balloons (or 1 if there is no balloon on that side). All values are non-negative integers; the input may be empty.",
+    "test_cases": [
+      "assert max_coins([3, 1, 5, 8]) == 167",
+      "assert max_coins([1, 5]) == 10",
+      "assert max_coins([1]) == 1",
+      "assert max_coins([2, 2]) == 6",
+      "assert max_coins([7, 9, 8, 0, 7, 1, 3]) == 1141",
+      "assert max_coins([]) == 0",
+      "assert max_coins([1, 2, 3, 4]) == 40"
+    ],
+    "title": "Burst Balloons"
+  },
+  {
+    "difficulty": "hard",
+    "id": "held3_014_find_duplicate_number",
+    "prompt": "Write a Python function `find_duplicate(nums: list[int]) -> int` that finds the duplicate number. The input contains n + 1 integers where each integer is in the range [1, n]. Exactly one number is repeated (it may appear two or more times); return that number.",
+    "test_cases": [
+      "assert find_duplicate([1, 3, 4, 2, 2]) == 2",
+      "assert find_duplicate([3, 1, 3, 4, 2]) == 3",
+      "assert find_duplicate([1, 1]) == 1",
+      "assert find_duplicate([1, 1, 2]) == 1",
+      "assert find_duplicate([2, 2, 2, 2, 2]) == 2",
+      "assert find_duplicate([4, 3, 1, 4, 2]) == 4",
+      "assert find_duplicate([1, 2, 3, 4, 5, 5]) == 5"
+    ],
+    "title": "Find the Duplicate Number"
+  },
+  {
+    "difficulty": "hard",
+    "id": "held3_015_serialize_binary_tree",
+    "prompt": "Define a `TreeNode` class with `val`, `left` and `right` attributes. Implement a class `Codec` with two methods: `serialize(self, root: TreeNode | None) -> str`, which encodes a binary tree to a single string, and `deserialize(self, data: str) -> TreeNode | None`, which decodes the string back to a binary tree. You may use any serialization format, as long as `deserialize(serialize(root))` reconstructs a tree structurally equal to `root` (same values in the same positions). An empty tree must round-trip to None.",
+    "test_cases": [
+      "class TreeNode:",
+      "    def __init__(self, val=0, left=None, right=None):",
+      "        self.val = val; self.left = left; self.right = right",
+      "def build(vals):",
+      "    if not vals: return None",
+      "    nodes = [None if v is None else TreeNode(v) for v in vals]",
+      "    for i, node in enumerate(nodes):",
+      "        if node is None: continue",
+      "        l, r = 2*i+1, 2*i+2",
+      "        if l < len(nodes): node.left = nodes[l]",
+      "        if r < len(nodes): node.right = nodes[r]",
+      "    return nodes[0]",
+      "def to_level(root):",
+      "    if root is None: return []",
+      "    out = []; q = [root]",
+      "    while q:",
+      "        node = q.pop(0)",
+      "        if node is None: out.append(None)",
+      "        else:",
+      "            out.append(node.val); q.append(node.left); q.append(node.right)",
+      "    while out and out[-1] is None: out.pop()",
+      "    return out",
+      "c = Codec()",
+      "assert to_level(c.deserialize(c.serialize(build([1, 2, 3, None, None, 4, 5])))) == to_level(build([1, 2, 3, None, None, 4, 5]))",
+      "assert c.deserialize(c.serialize(None)) is None",
+      "assert to_level(c.deserialize(c.serialize(build([1])))) == [1]",
+      "assert to_level(c.deserialize(c.serialize(build([1, 2])))) == [1, 2]",
+      "assert to_level(c.deserialize(c.serialize(build([1, None, 2])))) == [1, None, 2]",
+      "assert to_level(c.deserialize(c.serialize(build([3, 9, 20, None, None, 15, 7])))) == [3, 9, 20, None, None, 15, 7]",
+      "assert isinstance(c.serialize(build([1, 2, 3])), str)"
+    ],
+    "title": "Serialize and Deserialize Binary Tree"
+  },
+  {
+    "id": "held4_001_roman_to_integer",
+    "title": "Roman to Integer",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `roman_to_int(s: str) -> int` that converts a Roman numeral string to an integer. The symbols are I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Subtractive notation applies: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900. The input is a valid Roman numeral in the range 1 to 3999.",
+    "test_cases": [
+      "assert roman_to_int(\"III\") == 3",
+      "assert roman_to_int(\"LVIII\") == 58",
+      "assert roman_to_int(\"MCMXCIV\") == 1994",
+      "assert roman_to_int(\"IV\") == 4",
+      "assert roman_to_int(\"IX\") == 9",
+      "assert roman_to_int(\"XL\") == 40",
+      "assert roman_to_int(\"CM\") == 900",
+      "assert roman_to_int(\"MMXXIV\") == 2024"
+    ]
+  },
+  {
+    "id": "held4_002_best_time_stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `max_profit(prices: list[int]) -> int` that returns the maximum profit achievable from one buy followed by one sell. `prices[i]` is the price on day i. You must buy before you sell; if no profit is possible, return 0. The input may be empty.",
+    "test_cases": [
+      "assert max_profit([7, 1, 5, 3, 6, 4]) == 5",
+      "assert max_profit([7, 6, 4, 3, 1]) == 0",
+      "assert max_profit([1, 2]) == 1",
+      "assert max_profit([2, 1]) == 0",
+      "assert max_profit([1]) == 0",
+      "assert max_profit([]) == 0",
+      "assert max_profit([3, 2, 6, 5, 0, 3]) == 4",
+      "assert max_profit([2, 4, 1]) == 2"
+    ]
+  },
+  {
+    "id": "held4_003_longest_common_prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "easy",
+    "prompt": "Write a Python function `longest_common_prefix(strs: list[str]) -> str` that returns the longest common prefix string shared by all strings in `strs`. If there is no common prefix, return the empty string. If `strs` is empty, return the empty string.",
+    "test_cases": [
+      "assert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"",
+      "assert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"",
+      "assert longest_common_prefix([]) == \"\"",
+      "assert longest_common_prefix([\"a\"]) == \"a\"",
+      "assert longest_common_prefix([\"\", \"abc\"]) == \"\"",
+      "assert longest_common_prefix([\"interspecies\", \"interstellar\", \"interstate\"]) == \"inters\"",
+      "assert longest_common_prefix([\"ab\", \"a\"]) == \"a\"",
+      "assert longest_common_prefix([\"aaa\", \"aa\", \"aaa\"]) == \"aa\""
+    ]
+  },
+  {
+    "id": "held4_004_rotate_array",
+    "title": "Rotate Array",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `rotate(nums: list[int], k: int) -> None` that rotates the list `nums` to the right by `k` steps, IN PLACE (modify `nums` itself; do not return a new list). `k` is a non-negative integer and may be larger than the length of the list. The input may be empty.",
+    "test_cases": [
+      "nums = [1, 2, 3, 4, 5, 6, 7]; rotate(nums, 3); assert nums == [5, 6, 7, 1, 2, 3, 4]",
+      "nums = [-1, -100, 3, 99]; rotate(nums, 2); assert nums == [3, 99, -1, -100]",
+      "nums = [1, 2]; rotate(nums, 3); assert nums == [2, 1]",
+      "nums = [1]; rotate(nums, 5); assert nums == [1]",
+      "nums = []; rotate(nums, 3); assert nums == []",
+      "nums = [1, 2, 3]; rotate(nums, 0); assert nums == [1, 2, 3]",
+      "nums = [1, 2, 3, 4]; rotate(nums, 4); assert nums == [1, 2, 3, 4]"
+    ]
+  },
+  {
+    "id": "held4_005_sort_colors",
+    "title": "Sort Colors",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `sort_colors(nums: list[int]) -> None` that sorts the list `nums` IN PLACE (modify `nums` itself; do not return a new list) so that all 0s come first, then all 1s, then all 2s. The input contains only 0, 1, and 2, and may be empty.",
+    "test_cases": [
+      "nums = [2, 0, 2, 1, 1, 0]; sort_colors(nums); assert nums == [0, 0, 1, 1, 2, 2]",
+      "nums = [2, 0, 1]; sort_colors(nums); assert nums == [0, 1, 2]",
+      "nums = [0]; sort_colors(nums); assert nums == [0]",
+      "nums = [1, 1, 1]; sort_colors(nums); assert nums == [1, 1, 1]",
+      "nums = []; sort_colors(nums); assert nums == []",
+      "nums = [2, 2, 0, 0, 1]; sort_colors(nums); assert nums == [0, 0, 1, 2, 2]",
+      "nums = [1, 0, 2, 1, 0]; sort_colors(nums); assert nums == [0, 0, 1, 1, 2]"
+    ]
+  },
+  {
+    "id": "held4_006_evaluate_rpn",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `eval_rpn(tokens: list[str]) -> int` that evaluates an arithmetic expression in Reverse Polish Notation. Each token is either an integer (possibly negative) or one of the operators '+', '-', '*', '/'. Division truncates toward zero (for example, -3 / 2 is -1, not -2). The input is always a valid RPN expression with at least one token.",
+    "test_cases": [
+      "assert eval_rpn([\"2\", \"1\", \"+\", \"3\", \"*\"]) == 9",
+      "assert eval_rpn([\"4\", \"13\", \"5\", \"/\", \"+\"]) == 6",
+      "assert eval_rpn([\"10\", \"6\", \"9\", \"3\", \"+\", \"-11\", \"*\", \"/\", \"*\", \"17\", \"+\", \"5\", \"+\"]) == 22",
+      "assert eval_rpn([\"5\"]) == 5",
+      "assert eval_rpn([\"-3\", \"2\", \"/\"]) == -1",
+      "assert eval_rpn([\"3\", \"-4\", \"+\"]) == -1",
+      "assert eval_rpn([\"4\", \"3\", \"-\"]) == 1",
+      "assert eval_rpn([\"2\", \"3\", \"-\"]) == -1",
+      "assert eval_rpn([\"18\", \"3\", \"/\"]) == 6"
+    ]
+  },
+  {
+    "id": "held4_007_min_stack",
+    "title": "Min Stack",
+    "difficulty": "medium",
+    "prompt": "Implement a class `MinStack` in Python with methods `push(val: int) -> None` (pushes a value onto the stack), `pop() -> None` (removes the top element), `top() -> int` (returns the top element), and `get_min() -> int` (returns the minimum element currently in the stack). `pop`, `top`, and `get_min` are only called when the stack is non-empty.",
+    "test_cases": [
+      "m = MinStack(); m.push(-2); m.push(0); m.push(-3); assert m.get_min() == -3; m.pop(); assert m.top() == 0; assert m.get_min() == -2",
+      "m = MinStack(); m.push(5); assert m.top() == 5; assert m.get_min() == 5; m.push(1); assert m.get_min() == 1; m.pop(); assert m.get_min() == 5",
+      "m = MinStack(); m.push(2); m.push(2); m.push(1); assert m.get_min() == 1; m.pop(); assert m.get_min() == 2; m.pop(); assert m.top() == 2",
+      "m = MinStack(); [m.push(x) for x in [3, 1, 2]]; assert m.get_min() == 1; m.pop(); m.pop(); assert m.get_min() == 3",
+      "m = MinStack(); m.push(0); m.push(-1); m.push(0); assert m.get_min() == -1; m.pop(); assert m.get_min() == -1; m.pop(); assert m.top() == 0; assert m.get_min() == 0",
+      "m = MinStack(); m.push(10); m.pop(); m.push(7); assert m.top() == 7; assert m.get_min() == 7"
+    ]
+  },
+  {
+    "id": "held4_008_validate_bst",
+    "title": "Validate Binary Search Tree",
+    "difficulty": "medium",
+    "prompt": "A binary tree node has attributes `val`, `left`, and `right`. Write a Python function `is_valid_bst(root) -> bool` that returns True if the binary tree is a valid binary search tree: for every node, all values in its left subtree are strictly less than the node's value, and all values in its right subtree are strictly greater than the node's value. An empty tree (None) is valid. Duplicate values make the tree invalid.",
+    "test_cases": [
+      "class TreeNode:",
+      "    def __init__(self, val=0, left=None, right=None):",
+      "        self.val = val; self.left = left; self.right = right",
+      "def build(vals):",
+      "    if not vals: return None",
+      "    nodes = [None if v is None else TreeNode(v) for v in vals]",
+      "    for i, node in enumerate(nodes):",
+      "        if node is None: continue",
+      "        l, r = 2*i+1, 2*i+2",
+      "        if l < len(nodes): node.left = nodes[l]",
+      "        if r < len(nodes): node.right = nodes[r]",
+      "    return nodes[0]",
+      "assert is_valid_bst(build([2, 1, 3])) is True",
+      "assert is_valid_bst(build([5, 1, 4, None, None, 3, 6])) is False",
+      "assert is_valid_bst(build([])) is True",
+      "assert is_valid_bst(build([1])) is True",
+      "assert is_valid_bst(build([2, 2, 2])) is False",
+      "assert is_valid_bst(build([5, 4, 6, None, None, 3, 7])) is False",
+      "assert is_valid_bst(build([10, 5, 15, None, None, 6, 20])) is False",
+      "assert is_valid_bst(build([3, 1, 5, 0, 2, 4, 6])) is True",
+      "assert is_valid_bst(build([1, None, 2])) is True",
+      "assert is_valid_bst(build([0, None, -1])) is False"
+    ]
+  },
+  {
+    "id": "held4_009_level_order",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "medium",
+    "prompt": "A binary tree node has attributes `val`, `left`, and `right`. Write a Python function `level_order(root) -> list[list[int]]` that returns the level order traversal of the tree: a list of levels, each level a list of node values from left to right, top to bottom. An empty tree (None) returns an empty list.",
+    "test_cases": [
+      "class TreeNode:",
+      "    def __init__(self, val=0, left=None, right=None):",
+      "        self.val = val; self.left = left; self.right = right",
+      "def build(vals):",
+      "    if not vals: return None",
+      "    nodes = [None if v is None else TreeNode(v) for v in vals]",
+      "    for i, node in enumerate(nodes):",
+      "        if node is None: continue",
+      "        l, r = 2*i+1, 2*i+2",
+      "        if l < len(nodes): node.left = nodes[l]",
+      "        if r < len(nodes): node.right = nodes[r]",
+      "    return nodes[0]",
+      "assert level_order(build([3, 9, 20, None, None, 15, 7])) == [[3], [9, 20], [15, 7]]",
+      "assert level_order(build([])) == []",
+      "assert level_order(build([1])) == [[1]]",
+      "assert level_order(build([1, 2, 3, 4, 5])) == [[1], [2, 3], [4, 5]]",
+      "assert level_order(build([1, None, 2, None, None, None, 3])) == [[1], [2], [3]]",
+      "assert level_order(build([1, 2, None, 3, None, None, None])) == [[1], [2], [3]]",
+      "assert level_order(build([4, 2, 6, 1, 3, 5, 7])) == [[4], [2, 6], [1, 3, 5, 7]]"
+    ]
+  },
+  {
+    "id": "held4_010_spiral_matrix",
+    "title": "Spiral Matrix",
+    "difficulty": "medium",
+    "prompt": "Write a Python function `spiral_order(matrix: list[list[int]]) -> list[int]` that returns all elements of the matrix in clockwise spiral order, starting at the top-left corner and moving right. The matrix has at least one row and one column unless it is empty; an empty matrix returns an empty list.",
+    "test_cases": [
+      "assert spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [1, 2, 3, 6, 9, 8, 7, 4, 5]",
+      "assert spiral_order([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]) == [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+      "assert spiral_order([[1]]) == [1]",
+      "assert spiral_order([]) == []",
+      "assert spiral_order([[1, 2, 3]]) == [1, 2, 3]",
+      "assert spiral_order([[1], [2], [3]]) == [1, 2, 3]",
+      "assert spiral_order([[1, 2], [3, 4]]) == [1, 2, 4, 3]",
+      "assert spiral_order([[1, 2, 3], [4, 5, 6]]) == [1, 2, 3, 6, 5, 4]",
+      "assert spiral_order([[7, 8], [9, 10], [11, 12]]) == [7, 8, 10, 12, 11, 9]"
+    ]
+  },
+  {
+    "id": "held4_011_trie",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "medium",
+    "prompt": "Implement a class `Trie` in Python with methods `insert(word: str) -> None` (inserts a word into the trie), `search(word: str) -> bool` (returns True if the exact word was inserted before), and `starts_with(prefix: str) -> bool` (returns True if any inserted word starts with the given prefix). Words and prefixes consist only of lowercase English letters; prefixes may be empty (the empty prefix matches any inserted word).",
+    "test_cases": [
+      "t = Trie(); t.insert(\"apple\"); assert t.search(\"apple\") is True; assert t.search(\"app\") is False; assert t.starts_with(\"app\") is True; t.insert(\"app\"); assert t.search(\"app\") is True",
+      "t = Trie(); assert t.search(\"a\") is False; assert t.starts_with(\"a\") is False",
+      "t = Trie(); t.insert(\"a\"); t.insert(\"ab\"); assert t.search(\"a\") is True; assert t.search(\"ab\") is True; assert t.search(\"abc\") is False; assert t.starts_with(\"abc\") is False; assert t.starts_with(\"a\") is True",
+      "t = Trie(); t.insert(\"hello\"); t.insert(\"hell\"); assert t.search(\"hell\") is True; assert t.search(\"hello\") is True; assert t.search(\"helloo\") is False",
+      "t = Trie(); t.insert(\"cat\"); t.insert(\"car\"); assert t.search(\"ca\") is False; assert t.starts_with(\"ca\") is True; assert t.starts_with(\"cats\") is False; assert t.search(\"car\") is True",
+      "t = Trie(); [t.insert(w) for w in [\"dog\", \"dot\", \"dove\"]]; assert t.search(\"dot\") is True; assert t.starts_with(\"do\") is True; assert t.search(\"dov\") is False; assert t.starts_with(\"dove\") is True",
+      "t = Trie(); t.insert(\"x\"); assert t.starts_with(\"\") is True"
+    ]
+  },
+  {
+    "id": "held4_012_largest_rectangle_histogram",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `largest_rectangle_area(heights: list[int]) -> int` that returns the area of the largest rectangle that can be formed within the histogram. Each bar has width 1 and the given height; a rectangle must span a contiguous set of bars and its height cannot exceed the shortest bar it spans. Heights are non-negative integers; an empty input returns 0.",
+    "test_cases": [
+      "assert largest_rectangle_area([2, 1, 5, 6, 2, 3]) == 10",
+      "assert largest_rectangle_area([2, 4]) == 4",
+      "assert largest_rectangle_area([1]) == 1",
+      "assert largest_rectangle_area([]) == 0",
+      "assert largest_rectangle_area([2, 2, 2]) == 6",
+      "assert largest_rectangle_area([6, 2, 5, 4, 5, 1, 6]) == 12",
+      "assert largest_rectangle_area([0, 0, 0]) == 0",
+      "assert largest_rectangle_area([1, 2, 3, 4, 5]) == 9",
+      "assert largest_rectangle_area([5, 4, 3, 2, 1]) == 9",
+      "assert largest_rectangle_area([3, 1, 3, 2, 2]) == 6"
+    ]
+  },
+  {
+    "id": "held4_013_max_path_sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "hard",
+    "prompt": "A binary tree node has attributes `val`, `left`, and `right`. Write a Python function `max_path_sum(root) -> int` that returns the maximum sum over all paths in the tree. A path is any sequence of nodes connected by parent-child edges, going through at least one node, where each node appears at most once; the path does not need to pass through the root. Node values may be negative; the input tree is non-empty.",
+    "test_cases": [
+      "class TreeNode:",
+      "    def __init__(self, val=0, left=None, right=None):",
+      "        self.val = val; self.left = left; self.right = right",
+      "def build(vals):",
+      "    if not vals: return None",
+      "    nodes = [None if v is None else TreeNode(v) for v in vals]",
+      "    for i, node in enumerate(nodes):",
+      "        if node is None: continue",
+      "        l, r = 2*i+1, 2*i+2",
+      "        if l < len(nodes): node.left = nodes[l]",
+      "        if r < len(nodes): node.right = nodes[r]",
+      "    return nodes[0]",
+      "assert max_path_sum(build([1, 2, 3])) == 6",
+      "assert max_path_sum(build([-10, 9, 20, None, None, 15, 7])) == 42",
+      "assert max_path_sum(build([1])) == 1",
+      "assert max_path_sum(build([-3])) == -3",
+      "assert max_path_sum(build([2, -1])) == 2",
+      "assert max_path_sum(build([1, -2, 3])) == 4",
+      "assert max_path_sum(build([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1])) == 49",
+      "assert max_path_sum(build([1, 2, None, 3])) == 6",
+      "assert max_path_sum(build([-2, -1])) == -1"
+    ]
+  },
+  {
+    "id": "held4_014_candy",
+    "title": "Candy",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `candy(ratings: list[int]) -> int` that returns the minimum total number of candies to distribute to children in a line, where `ratings[i]` is the rating of child i. Every child must receive at least one candy, and a child with a higher rating than an immediate neighbour must receive more candies than that neighbour. Ratings are non-negative integers; the input is non-empty.",
+    "test_cases": [
+      "assert candy([1, 0, 2]) == 5",
+      "assert candy([1, 2, 2]) == 4",
+      "assert candy([1]) == 1",
+      "assert candy([3, 2, 1]) == 6",
+      "assert candy([1, 2, 3]) == 6",
+      "assert candy([1, 3, 2, 2, 1]) == 7",
+      "assert candy([2, 2, 2]) == 3",
+      "assert candy([1, 2, 3, 2, 1]) == 9",
+      "assert candy([1, 0, 0, 1]) == 6"
+    ]
+  },
+  {
+    "id": "held4_015_count_smaller",
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "hard",
+    "prompt": "Write a Python function `count_smaller(nums: list[int]) -> list[int]` that returns a list `counts` where counts[i] is the number of elements strictly smaller than nums[i] that appear after position i in the list. The input may be empty.",
+    "test_cases": [
+      "assert count_smaller([5, 2, 6, 1]) == [2, 1, 1, 0]",
+      "assert count_smaller([-1]) == [0]",
+      "assert count_smaller([-1, -1]) == [0, 0]",
+      "assert count_smaller([3, 3, 3]) == [0, 0, 0]",
+      "assert count_smaller([]) == []",
+      "assert count_smaller([5, 4, 3, 2, 1]) == [4, 3, 2, 1, 0]",
+      "assert count_smaller([1, 2, 3, 4, 5]) == [0, 0, 0, 0, 0]",
+      "assert count_smaller([2, 1, 1, 0]) == [3, 1, 1, 0]",
+      "assert count_smaller([10, 1, 9, 2, 8, 3]) == [5, 0, 3, 0, 1, 0]"
+    ]
+  }
+]

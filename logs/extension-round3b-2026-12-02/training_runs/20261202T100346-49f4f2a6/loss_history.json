@@ -1,0 +1,190 @@
+[
+  {
+    "loss": 1.141,
+    "grad_norm": 0.3209618330001831,
+    "learning_rate": 0.0,
+    "epoch": 0.21052631578947367,
+    "step": 1,
+    "stage": "sft"
+  },
+  {
+    "loss": 1.2511,
+    "grad_norm": 0.32411864399909973,
+    "learning_rate": 0.0001,
+    "epoch": 0.42105263157894735,
+    "step": 2,
+    "stage": "sft"
+  },
+  {
+    "loss": 1.311,
+    "grad_norm": 0.41098764538764954,
+    "learning_rate": 0.0002,
+    "epoch": 0.631578947368421,
+    "step": 3,
+    "stage": "sft"
+  },
+  {
+    "loss": 1.05,
+    "grad_norm": 0.4121614694595337,
+    "learning_rate": 0.0001970941817426052,
+    "epoch": 0.8421052631578947,
+    "step": 4,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.8509,
+    "grad_norm": 0.34427255392074585,
+    "learning_rate": 0.000188545602565321,
+    "epoch": 1.0,
+    "step": 5,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.6962,
+    "grad_norm": 0.34504446387290955,
+    "learning_rate": 0.00017485107481711012,
+    "epoch": 1.2105263157894737,
+    "step": 6,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.7923,
+    "grad_norm": 0.38684776425361633,
+    "learning_rate": 0.00015680647467311557,
+    "epoch": 1.4210526315789473,
+    "step": 7,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.6142,
+    "grad_norm": 0.4061901271343231,
+    "learning_rate": 0.00013546048870425356,
+    "epoch": 1.631578947368421,
+    "step": 8,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.6388,
+    "grad_norm": 0.3663818836212158,
+    "learning_rate": 0.0001120536680255323,
+    "epoch": 1.8421052631578947,
+    "step": 9,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.4992,
+    "grad_norm": 0.5249305367469788,
+    "learning_rate": 8.79463319744677e-05,
+    "epoch": 2.0,
+    "step": 10,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.5044,
+    "grad_norm": 0.3016907274723053,
+    "learning_rate": 6.453951129574644e-05,
+    "epoch": 2.2105263157894735,
+    "step": 11,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.4338,
+    "grad_norm": 0.24943873286247253,
+    "learning_rate": 4.3193525326884435e-05,
+    "epoch": 2.4210526315789473,
+    "step": 12,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.4776,
+    "grad_norm": 0.28786373138427734,
+    "learning_rate": 2.514892518288988e-05,
+    "epoch": 2.6315789473684212,
+    "step": 13,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.4839,
+    "grad_norm": 0.24563977122306824,
+    "learning_rate": 1.1454397434679021e-05,
+    "epoch": 2.8421052631578947,
+    "step": 14,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.3761,
+    "grad_norm": 0.28821873664855957,
+    "learning_rate": 2.905818257394799e-06,
+    "epoch": 3.0,
+    "step": 15,
+    "stage": "sft"
+  },
+  {
+    "train_runtime": 34.0292,
+    "train_samples_per_second": 3.262,
+    "train_steps_per_second": 0.441,
+    "total_flos": 2676519489122304.0,
+    "train_loss": 0.7413660148779552,
+    "epoch": 3.0,
+    "step": 15,
+    "stage": "sft"
+  },
+  {
+    "loss": 0.6931,
+    "grad_norm": 6.875749588012695,
+    "learning_rate": 0.0,
+    "rewards/chosen": 0.0,
+    "rewards/rejected": 0.0,
+    "rewards/accuracies": 0.0,
+    "rewards/margins": 0.0,
+    "logps/chosen": -163.9182891845703,
+    "logps/rejected": -65.85921478271484,
+    "logits/chosen": -1.5897489786148071,
+    "logits/rejected": -1.7003917694091797,
+    "epoch": 1.0,
+    "step": 1,
+    "stage": "dpo"
+  },
+  {
+    "loss": 0.6931,
+    "grad_norm": 6.875739574432373,
+    "learning_rate": 5e-06,
+    "rewards/chosen": 0.0,
+    "rewards/rejected": 0.0,
+    "rewards/accuracies": 0.0,
+    "rewards/margins": 0.0,
+    "logps/chosen": -163.9182891845703,
+    "logps/rejected": -65.85921478271484,
+    "logits/chosen": -1.5897489786148071,
+    "logits/rejected": -1.7003915309906006,
+    "epoch": 2.0,
+    "step": 2,
+    "stage": "dpo"
+  },
+  {
+    "loss": 0.6148,
+    "grad_norm": 6.286456108093262,
+    "learning_rate": 2.5e-06,
+    "rewards/chosen": 0.06348931789398193,
+    "rewards/rejected": -0.10037068277597427,
+    "rewards/accuracies": 1.0,
+    "rewards/margins": 0.1638599932193756,
+    "logps/chosen": -163.2834014892578,
+    "logps/rejected": -66.86292266845703,
+    "logits/chosen": -1.5918554067611694,
+    "logits/rejected": -1.6944959163665771,
+    "epoch": 3.0,
+    "step": 3,
+    "stage": "dpo"
+  },
+  {
+    "train_runtime": 15.0763,
+    "train_samples_per_second": 1.393,
+    "train_steps_per_second": 0.199,
+    "total_flos": 0.0,
+    "train_loss": 0.6670339107513428,
+    "epoch": 3.0,
+    "step": 3,
+    "stage": "dpo"
+  }
+]

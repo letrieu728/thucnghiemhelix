@@ -1,0 +1,58 @@
+--- ../r3-repeat-2026-11-25/run_driver.py	2026-11-25 04:22:42.714658336 +0000
++++ run_driver.py	2026-12-02 07:12:11.038691965 +0000
+@@ -1,5 +1,15 @@
+ #!/usr/bin/env python3
+-"""O2-clean driver (2026-11-20): pi-mono ONLY, 45 tasks (held2+held3+held4),
++"""Round-3 driver copy (2026-12-02): minimal patched copy of the R3 driver
++(logs/r3-repeat-2026-11-25/run_driver.py) for the extension round-3 execution
++(evidence: logs/extension-round3-2026-12-02/). Protocol identical (CLI argv,
++scoring, classification order, health check, spend guard, rerun semantics).
++Changes ONLY: (1) MODEL_IDS + --model choices gain "xfer" -> helix-lora-xfer;
++(2) load_tasks no longer asserts 45 tasks (evidence tasks.json holds 65:
++20 lcb + 45 held2/3/4, objects verbatim from source files);
++(3) new --runs-subdir arg controls output root (default "runs-r3").
++Original docstring follows.
++
++O2-clean driver (2026-11-20): pi-mono ONLY, 45 tasks (held2+held3+held4),
+ 3 models (base / clean / realtool) through the Modal vLLM endpoint
+ (variant C + helix-lora-clean + helix-lora-realtool), score externally.
+ IDENTICAL protocol to the REBUILD-fix driver except the task list and
+@@ -50,6 +60,7 @@
+ 
+ MODEL_IDS = {
+     "clean": "helix-lora-clean",
++    "xfer": "helix-lora-xfer",
+     "realtool": "helix-lora-realtool",
+     "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ }
+@@ -115,7 +126,7 @@
+ 
+ def load_tasks():
+     tasks = json.loads(TASKS_PATH.read_text(encoding="utf-8"))
+-    assert len(tasks) == 45, f"tasks.json must hold 45 tasks, got {len(tasks)}"
++    assert len(tasks) > 0, "tasks.json must be non-empty"
+     return tasks
+ 
+ 
+@@ -453,9 +464,11 @@
+     parser.add_argument("--endpoint", required=True, help="Modal base URL, no /v1 suffix")
+     parser.add_argument("--product", required=True, choices=["pi-mono", "opencode", "hermes-agent"],
+                         help="Assembled harness product")
+-    parser.add_argument("--model", required=True, choices=["clean", "realtool", "base"])
++    parser.add_argument("--model", required=True, choices=["clean", "realtool", "base", "xfer"])
+     parser.add_argument("--tasks", required=True,
+                         help="'pilot', 'pilot3', 'all', or comma-separated task ids")
++    parser.add_argument("--runs-subdir", default="runs-r3",
++                        help="Output root under LOG_DIR (default runs-r3)")
+     parser.add_argument("--rerun", action="store_true",
+                         help="Re-run exactly one task, archiving the old run dir")
+     parser.add_argument("--rerun-reason", default="",
+@@ -493,7 +506,7 @@
+     model_id = MODEL_IDS[args.model]
+         # R3 ONLY DIFFERENCE (DESIGN.md §2): output dir runs-r3/ so the
+     # repeat never overwrites O2/O1 results (O2/O1 results are read-only).
+-    runs_root = LOG_DIR / "runs-r3" / args.product / args.model
++    runs_root = LOG_DIR / args.runs_subdir / args.product / args.model
+     runs_root.mkdir(parents=True, exist_ok=True)
+ 
+     # Upstream cleanliness snapshot (read-only check).

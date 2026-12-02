@@ -1,0 +1,5 @@
+harness,arm,pass,scored,rate,ci_lo,ci_hi,text_only,text_only_rate,pass_with_tools
+opencode,base,0,20,0.0000,0.0000,0.1611,20,1.0000,0
+opencode,clean,0,20,0.0000,0.0000,0.1611,18,0.9000,0
+hermes-agent,base,0,20,0.0000,0.0000,0.1611,15,0.7500,0
+hermes-agent,clean,4,20,0.2000,0.0807,0.4160,14,0.7000,4

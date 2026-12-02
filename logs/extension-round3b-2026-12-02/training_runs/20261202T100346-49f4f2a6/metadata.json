@@ -1,0 +1,49 @@
+{
+  "run_id": "20261202T100346-49f4f2a6",
+  "stage": "sft_then_dpo",
+  "epochs": 3,
+  "max_steps": -1,
+  "learning_rate": 0.0002,
+  "dpo_learning_rate": 5e-06,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "seed": 42,
+  "max_seq_length": 4096,
+  "sample_counts": {
+    "sft": 37,
+    "dpo": 7
+  },
+  "base_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "data_sha256": {
+    "sft": "55dfbb841e516f9516846e2fcca115446f1ca6f67a1ab1f7c006c519fc0b468d",
+    "dpo": "55676b32325f8412ee3ac560fc2164f3eabee37ee08f93a53ebe149f69eaa4fd"
+  },
+  "provenance": {
+    "generated_at": "2026-12-02T10:03:32.630896+00:00",
+    "allow_dry_run": false,
+    "live_traces_kept": 44
+  },
+  "allow_unverified_data": false,
+  "stage_summaries": {
+    "sft": {
+      "global_step": 15,
+      "final_loss": 0.3761,
+      "logged_rows": 16
+    },
+    "dpo": {
+      "global_step": 3,
+      "final_loss": 0.6148,
+      "logged_rows": 4
+    }
+  },
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "trl": "0.23.0",
+    "unsloth": "2025.10.12",
+    "unsloth_zoo": "2025.10.13",
+    "peft": "0.17.1",
+    "datasets": "3.6.0"
+  }
+}

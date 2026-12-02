@@ -1,0 +1,71 @@
+{
+  "design_basis": "extension-round3 DESIGN.md B1-B3 + extension-round3c ADDENDUM.md (pre-registered 2026-12-02)",
+  "contamination_check": "0 task_ids outside lcb_* (asserted in build_data_xfer2.py)",
+  "sources": {
+    "round3b_data_xfer": "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/data-xfer (37 SFT + 7 DPO, verbatim; shim-parse verified per example in rounds 1-2 extraction)",
+    "round3_multi_harness": "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/data-xfer-new3 (extract_data_xfer_r3.py; xfer temp-0.0 + xfer/clean temp-0.7 rejection sampling on lcb; shim-parse verified per example; deduped vs data-xfer)"
+  },
+  "counts": {
+    "sft": 87,
+    "dpo": 32,
+    "sft_new_round3": 50,
+    "dpo_new_round3": 25,
+    "sft_old": 37,
+    "dpo_old": 7,
+    "dpo_dropped_at_merge": []
+  },
+  "sft_by_harness": {
+    "pi-mono": 24,
+    "hermes-agent": 43,
+    "opencode": 20
+  },
+  "dpo_by_harness": {
+    "pi-mono": 5,
+    "hermes-agent": 15,
+    "opencode": 12
+  },
+  "kept_sft_task_ids": [
+    "lcb_001_two_sum",
+    "lcb_003_lru_cache",
+    "lcb_004_reverse_linked_list",
+    "lcb_005_binary_search",
+    "lcb_006_max_subarray",
+    "lcb_007_climbing_stairs",
+    "lcb_008_merge_intervals",
+    "lcb_010_number_of_islands",
+    "lcb_011_trap_rain_water",
+    "lcb_012_can_finish_courses",
+    "lcb_013_longest_palindromic_substring",
+    "lcb_014_daily_temperatures",
+    "lcb_015_word_search",
+    "lcb_016_partition_equal_subset",
+    "lcb_017_merge_k_sorted_lists",
+    "lcb_018_decode_string",
+    "lcb_019_permutations_unique",
+    "lcb_020_min_jumps"
+  ],
+  "kept_dpo_task_ids": [
+    "lcb_001_two_sum",
+    "lcb_003_lru_cache",
+    "lcb_004_reverse_linked_list",
+    "lcb_005_binary_search",
+    "lcb_006_max_subarray",
+    "lcb_007_climbing_stairs",
+    "lcb_008_merge_intervals",
+    "lcb_010_number_of_islands",
+    "lcb_012_can_finish_courses",
+    "lcb_013_longest_palindromic_substring",
+    "lcb_014_daily_temperatures",
+    "lcb_015_word_search",
+    "lcb_016_partition_equal_subset",
+    "lcb_017_merge_k_sorted_lists",
+    "lcb_018_decode_string",
+    "lcb_019_permutations_unique",
+    "lcb_020_min_jumps"
+  ],
+  "dropped_at_merge": [],
+  "data_sha256": {
+    "sft_data.jsonl": "9da32f239c0b49a739898fb80a4b40d55393792db4b5103425c7c50efdea46cd",
+    "dpo_pairs.jsonl": "3888963f75a294f70eead9221505884a4658142f4989f36569eabf36c73fb0dc"
+  }
+}

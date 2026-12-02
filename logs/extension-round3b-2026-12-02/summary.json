@@ -1,0 +1,289 @@
+{
+  "generated_from": "raw result.json trees (see RUN_REGISTRY.md)",
+  "design": "DESIGN.md (extension-round3-prep) + ADDENDUM.md (extension-round3b), both pre-registered 2026-12-02",
+  "collection_round2": {
+    "stage_2a_realtool": {
+      "opencode": {
+        "pass": 3,
+        "scored": 20,
+        "infra": 0,
+        "text_only": 16,
+        "pass_rate": 0.15,
+        "pass_ci95": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "text_only_rate": 0.8,
+        "text_only_ci95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "pass_with_tools": 3
+      },
+      "hermes-agent": {
+        "pass": 6,
+        "scored": 20,
+        "infra": 0,
+        "text_only": 11,
+        "pass_rate": 0.3,
+        "pass_ci95": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "text_only_rate": 0.55,
+        "text_only_ci95": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "pass_with_tools": 6
+      }
+    },
+    "stages_2b_2c": "skipped (cumulative gate met after stage 2a, per ADDENDUM §1 sequential design)",
+    "round1_new_sft": 4,
+    "round1_new_dpo": 2,
+    "round2_new_sft": 9,
+    "round2_new_sft_by_harness": {
+      "hermes-agent": 6,
+      "opencode": 3
+    },
+    "round2_new_dpo": 0,
+    "cumulative_new_sft": 13,
+    "yield_gate_threshold": 6,
+    "yield_gate_passed": true,
+    "verdict": "cumulative gate PASSED after stage 2a -> training proceeded; stages 2b/2c (clean temp-0.7 sampling) not needed"
+  },
+  "training_xfer": {
+    "source": "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/training_runs/20261202T100346-49f4f2a6/loss_history.json",
+    "run_id": "20261202T100346-49f4f2a6",
+    "n_logged_steps": 18,
+    "sft_steps": 15,
+    "sft_loss_first": 1.141,
+    "sft_loss_last": 0.3761,
+    "dpo_steps": 3,
+    "dpo_loss_first": 0.6931,
+    "dpo_loss_last": 0.6148,
+    "adapter": "helix-lora-xfer (volume helix-adapters)",
+    "data": "data-xfer/ (24+5 pi-mono lcb + round-1 4+2 + round-2 new; see data-xfer/manifest.json)"
+  },
+  "eval_270": {
+    "pi-mono": {
+      "arms": {
+        "base": {
+          "pass": 24,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 3,
+          "pass_rate": 0.8,
+          "pass_ci95": [
+            0.6269430358685175,
+            0.9049489282271013
+          ],
+          "text_only_rate": 0.1,
+          "text_only_ci95": [
+            0.03459988874733419,
+            0.25621082579184085
+          ]
+        },
+        "clean": {
+          "pass": 24,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 0,
+          "pass_rate": 0.8,
+          "pass_ci95": [
+            0.6269430358685175,
+            0.9049489282271013
+          ],
+          "text_only_rate": 0.0,
+          "text_only_ci95": [
+            0.0,
+            0.11351339317396876
+          ]
+        },
+        "xfer": {
+          "pass": 26,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 0,
+          "pass_rate": 0.8666666666666667,
+          "pass_ci95": [
+            0.703186733179637,
+            0.9469034451594526
+          ],
+          "text_only_rate": 0.0,
+          "text_only_ci95": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "xfer_vs_base": {
+        "xfer_only_wins": 4,
+        "base_only_wins": 2,
+        "mcnemar_p": 0.6875
+      },
+      "xfer_vs_clean": {
+        "xfer_only_wins": 2,
+        "clean_only_wins": 0,
+        "mcnemar_p": 0.5
+      },
+      "clean_vs_base": {
+        "clean_only_wins": 4,
+        "base_only_wins": 4,
+        "mcnemar_p": 1.0
+      }
+    },
+    "opencode": {
+      "arms": {
+        "base": {
+          "pass": 0,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 30,
+          "pass_rate": 0.0,
+          "pass_ci95": [
+            0.0,
+            0.11351339317396876
+          ],
+          "text_only_rate": 1.0,
+          "text_only_ci95": [
+            0.8864866068260312,
+            0.9999999999999999
+          ]
+        },
+        "clean": {
+          "pass": 3,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 25,
+          "pass_rate": 0.1,
+          "pass_ci95": [
+            0.03459988874733419,
+            0.25621082579184085
+          ],
+          "text_only_rate": 0.8333333333333334,
+          "text_only_ci95": [
+            0.6643564949358398,
+            0.9266345762815145
+          ]
+        },
+        "xfer": {
+          "pass": 10,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 16,
+          "pass_rate": 0.3333333333333333,
+          "pass_ci95": [
+            0.19230498083676134,
+            0.5121994835545616
+          ],
+          "text_only_rate": 0.5333333333333333,
+          "text_only_ci95": [
+            0.36142299619873297,
+            0.6976761109230025
+          ]
+        }
+      },
+      "xfer_vs_base": {
+        "xfer_only_wins": 10,
+        "base_only_wins": 0,
+        "mcnemar_p": 0.001953125
+      },
+      "xfer_vs_clean": {
+        "xfer_only_wins": 10,
+        "clean_only_wins": 3,
+        "mcnemar_p": 0.09228515625
+      },
+      "clean_vs_base": {
+        "clean_only_wins": 3,
+        "base_only_wins": 0,
+        "mcnemar_p": 0.25
+      }
+    },
+    "hermes-agent": {
+      "arms": {
+        "base": {
+          "pass": 5,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 16,
+          "pass_rate": 0.16666666666666666,
+          "pass_ci95": [
+            0.0733654237184855,
+            0.3356435050641603
+          ],
+          "text_only_rate": 0.5333333333333333,
+          "text_only_ci95": [
+            0.36142299619873297,
+            0.6976761109230025
+          ]
+        },
+        "clean": {
+          "pass": 6,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 18,
+          "pass_rate": 0.2,
+          "pass_ci95": [
+            0.0950510717728987,
+            0.3730569641314825
+          ],
+          "text_only_rate": 0.6,
+          "text_only_ci95": [
+            0.42320360253322475,
+            0.7540937188319815
+          ]
+        },
+        "xfer": {
+          "pass": 19,
+          "scored": 30,
+          "infra": 0,
+          "text_only": 7,
+          "pass_rate": 0.6333333333333333,
+          "pass_ci95": [
+            0.4551356365479487,
+            0.7812607919389929
+          ],
+          "text_only_rate": 0.23333333333333334,
+          "text_only_ci95": [
+            0.11792388144489496,
+            0.40928326158122164
+          ]
+        }
+      },
+      "xfer_vs_base": {
+        "xfer_only_wins": 15,
+        "base_only_wins": 1,
+        "mcnemar_p": 0.000518798828125
+      },
+      "xfer_vs_clean": {
+        "xfer_only_wins": 15,
+        "clean_only_wins": 2,
+        "mcnemar_p": 0.002349853515625
+      },
+      "clean_vs_base": {
+        "clean_only_wins": 5,
+        "base_only_wins": 4,
+        "mcnemar_p": 1.0
+      }
+    },
+    "H_xfer_criteria_B6": {
+      "hermes-agent": {
+        "textonly_xfer_le_base": true,
+        "pass_xfer_ge_base": true,
+        "met": true
+      },
+      "opencode": {
+        "textonly_xfer_lt_scored": true,
+        "pass_xfer_ge_2": true,
+        "floor_note": "base at floor on opencode (text-only 30/30 in the 02/12 completion run)",
+        "met": true
+      },
+      "pi-mono_no_regression": {
+        "textonly_xfer_le_1": true,
+        "pass_xfer_ge_base": true,
+        "met": true
+      }
+    }
+  }
+}

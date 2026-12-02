@@ -1,0 +1,1114 @@
+{
+  "generated_from": "raw result.json trees (see RUN_REGISTRY.md)",
+  "design": "DESIGN.md pre-registered 2026-12-02",
+  "phase1": {
+    "opencode": {
+      "base": {
+        "pass": 0,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 30,
+        "pass_rate": 0.0,
+        "pass_ci95": [
+          0.0,
+          0.11351339317396876
+        ],
+        "text_only_rate": 1.0,
+        "text_only_ci95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "clean": {
+        "pass": 2,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 28,
+        "pass_rate": 0.06666666666666667,
+        "pass_ci95": [
+          0.018477023791270378,
+          0.2132345836261692
+        ],
+        "text_only_rate": 0.9333333333333333,
+        "text_only_ci95": [
+          0.7867654163738308,
+          0.9815229762087295
+        ]
+      },
+      "paired": {
+        "rows": [
+          {
+            "task_id": "held3_001_valid_anagram",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_002_missing_number",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_003_majority_element",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_004_group_anagrams",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_005_top_k_frequent",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_006_longest_substring_no_repeat",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_007_container_most_water",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 0,
+            "clean_tools": 2
+          },
+          {
+            "task_id": "held3_008_product_except_self",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_009_coin_change",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_010_house_robber",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_011_letter_combinations",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_012_min_window_substring",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_013_burst_balloons",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_014_find_duplicate_number",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_015_serialize_binary_tree",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_001_roman_to_integer",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_002_best_time_stock",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_003_longest_common_prefix",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_004_rotate_array",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_005_sort_colors",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_006_evaluate_rpn",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_007_min_stack",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_008_validate_bst",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_009_level_order",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_010_spiral_matrix",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_011_trie",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 0,
+            "clean_tools": 1
+          },
+          {
+            "task_id": "held4_012_largest_rectangle_histogram",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_013_max_path_sum",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_014_candy",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_015_count_smaller",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          }
+        ],
+        "clean_only_wins": 2,
+        "base_only_wins": 0,
+        "mcnemar_p": 0.5
+      }
+    },
+    "hermes-agent": {
+      "base": {
+        "pass": 10,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 13,
+        "pass_rate": 0.3333333333333333,
+        "pass_ci95": [
+          0.19230498083676134,
+          0.5121994835545616
+        ],
+        "text_only_rate": 0.43333333333333335,
+        "text_only_ci95": [
+          0.2737748557646652,
+          0.6080269299918639
+        ]
+      },
+      "clean": {
+        "pass": 7,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 16,
+        "pass_rate": 0.23333333333333334,
+        "pass_ci95": [
+          0.11792388144489496,
+          0.40928326158122164
+        ],
+        "text_only_rate": 0.5333333333333333,
+        "text_only_ci95": [
+          0.36142299619873297,
+          0.6976761109230025
+        ]
+      },
+      "paired": {
+        "rows": [
+          {
+            "task_id": "held3_001_valid_anagram",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_002_missing_number",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_003_majority_element",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 2,
+            "clean_tools": 1
+          },
+          {
+            "task_id": "held3_004_group_anagrams",
+            "base": "PASS",
+            "clean": "PASS",
+            "outcome": "both_pass",
+            "base_tools": 2,
+            "clean_tools": 4
+          },
+          {
+            "task_id": "held3_005_top_k_frequent",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 0,
+            "clean_tools": 5
+          },
+          {
+            "task_id": "held3_006_longest_substring_no_repeat",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 2,
+            "clean_tools": 2
+          },
+          {
+            "task_id": "held3_007_container_most_water",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 0,
+            "clean_tools": 1
+          },
+          {
+            "task_id": "held3_008_product_except_self",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_009_coin_change",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 1,
+            "clean_tools": 2
+          },
+          {
+            "task_id": "held3_010_house_robber",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_011_letter_combinations",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held3_012_min_window_substring",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 2
+          },
+          {
+            "task_id": "held3_013_burst_balloons",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 3
+          },
+          {
+            "task_id": "held3_014_find_duplicate_number",
+            "base": "PASS",
+            "clean": "PASS",
+            "outcome": "both_pass",
+            "base_tools": 25,
+            "clean_tools": 4
+          },
+          {
+            "task_id": "held3_015_serialize_binary_tree",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_001_roman_to_integer",
+            "base": "PASS",
+            "clean": "PASS",
+            "outcome": "both_pass",
+            "base_tools": 1,
+            "clean_tools": 4
+          },
+          {
+            "task_id": "held4_002_best_time_stock",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_003_longest_common_prefix",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_004_rotate_array",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 3
+          },
+          {
+            "task_id": "held4_005_sort_colors",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 6,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_006_evaluate_rpn",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 4,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_007_min_stack",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 2,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_008_validate_bst",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 1,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_009_level_order",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 1,
+            "clean_tools": 2
+          },
+          {
+            "task_id": "held4_010_spiral_matrix",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_011_trie",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_012_largest_rectangle_histogram",
+            "base": "FAIL",
+            "clean": "PASS",
+            "outcome": "clean_win",
+            "base_tools": 0,
+            "clean_tools": 3
+          },
+          {
+            "task_id": "held4_013_max_path_sum",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_014_candy",
+            "base": "PASS",
+            "clean": "FAIL",
+            "outcome": "base_win",
+            "base_tools": 2,
+            "clean_tools": 0
+          },
+          {
+            "task_id": "held4_015_count_smaller",
+            "base": "FAIL",
+            "clean": "FAIL",
+            "outcome": "both_fail",
+            "base_tools": 0,
+            "clean_tools": 6
+          }
+        ],
+        "clean_only_wins": 4,
+        "base_only_wins": 7,
+        "mcnemar_p": 0.548828125
+      }
+    },
+    "H1a_textonly_clean_le_base": {
+      "opencode": true,
+      "hermes-agent": false
+    },
+    "H1b_pass_clean_ge_base": {
+      "opencode": true,
+      "hermes-agent": false
+    },
+    "verdict": "behaviour does not transfer cleanly to: hermes-agent (clean text-only > base text-only there)"
+  },
+  "phase2_v6": {
+    "base": {
+      "pass": 0,
+      "scored": 16,
+      "infra": 0,
+      "text_only": 12,
+      "participation": 4,
+      "any_tool": 4,
+      "participation_rate": 0.25,
+      "participation_ci95": [
+        0.10182067491213048,
+        0.49498316535508774
+      ],
+      "text_only_rate": 0.75,
+      "text_only_ci95": [
+        0.5050168346449122,
+        0.8981793250878696
+      ],
+      "pass_rate": 0.0,
+      "pass_ci95": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    "clean": {
+      "pass": 0,
+      "scored": 16,
+      "infra": 0,
+      "text_only": 12,
+      "participation": 4,
+      "any_tool": 4,
+      "participation_rate": 0.25,
+      "participation_ci95": [
+        0.10182067491213048,
+        0.49498316535508774
+      ],
+      "text_only_rate": 0.75,
+      "text_only_ci95": [
+        0.5050168346449122,
+        0.8981793250878696
+      ],
+      "pass_rate": 0.0,
+      "pass_ci95": [
+        0.0,
+        0.1936076805344365
+      ]
+    },
+    "participation_diff_clean_minus_base": 0,
+    "participation_mcnemar": {
+      "clean_only": 4,
+      "base_only": 4,
+      "p": 1.0
+    },
+    "per_fixture": [
+      {
+        "fixture_id": "livecodebench-v6-000-abc387-b",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": true,
+        "clean_participation": false,
+        "base_tools": 1,
+        "clean_tools": 0,
+        "base_read": true,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-006-abc388-g",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": true,
+        "clean_participation": false,
+        "base_tools": 1,
+        "clean_tools": 0,
+        "base_read": true,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-012-abc389-b",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-018-abc390-g",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-024-abc391-d",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-030-abc392-a",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": true,
+        "base_tools": 0,
+        "clean_tools": 5,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": true,
+        "base_ran_test": false,
+        "clean_ran_test": true
+      },
+      {
+        "fixture_id": "livecodebench-v6-037-abc393-f",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-043-abc394-f",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-049-abc395-f",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": true,
+        "base_tools": 0,
+        "clean_tools": 3,
+        "base_read": false,
+        "clean_read": true,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": true
+      },
+      {
+        "fixture_id": "livecodebench-v6-055-abc396-f",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-063-abc397-g",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": true,
+        "base_tools": 0,
+        "clean_tools": 1,
+        "base_read": false,
+        "clean_read": true,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-070-abc398-a",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-076-abc399-c",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": false,
+        "base_tools": 0,
+        "clean_tools": 0,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-082-abc400-b",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": false,
+        "clean_participation": true,
+        "base_tools": 0,
+        "clean_tools": 2,
+        "base_read": false,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": true
+      },
+      {
+        "fixture_id": "livecodebench-v6-090-arc191-a",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": true,
+        "clean_participation": false,
+        "base_tools": 2,
+        "clean_tools": 0,
+        "base_read": true,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": true,
+        "clean_ran_test": false
+      },
+      {
+        "fixture_id": "livecodebench-v6-096-arc193-a",
+        "base_class": "FAIL",
+        "clean_class": "FAIL",
+        "base_participation": true,
+        "clean_participation": false,
+        "base_tools": 1,
+        "clean_tools": 0,
+        "base_read": true,
+        "clean_read": false,
+        "base_edit": false,
+        "clean_edit": false,
+        "base_ran_test": false,
+        "clean_ran_test": false
+      }
+    ],
+    "regrade_mismatches": [],
+    "verdict": "no clear participation difference on v6 (diff < 4/16)",
+    "caveat": "v6 fixtures are GROUP-REGENERATED content graded on PUBLIC TEST ONLY; not the authors' benchmark; different task type from held3/held4 — side-by-side description only, no cross-set statistics, no pooling (DESIGN §4)."
+  },
+  "phase2b_held2": {
+    "base": {
+      "pass": 9,
+      "scored": 15,
+      "infra": 0,
+      "text_only": 2,
+      "pass_rate": 0.6,
+      "pass_ci95": [
+        0.357468301206246,
+        0.8017550385865841
+      ]
+    },
+    "clean": {
+      "pass": 10,
+      "scored": 15,
+      "infra": 0,
+      "text_only": 0,
+      "pass_rate": 0.6666666666666666,
+      "pass_ci95": [
+        0.41713547738519774,
+        0.8482367556028526
+      ]
+    },
+    "paired": {
+      "rows": [
+        {
+          "task_id": "held2_001_edit_distance",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 1,
+          "clean_tools": 3
+        },
+        {
+          "task_id": "held2_002_regex_match",
+          "base": "FAIL",
+          "clean": "FAIL",
+          "outcome": "both_fail",
+          "base_tools": 1,
+          "clean_tools": 15
+        },
+        {
+          "task_id": "held2_003_n_queens_count",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 1,
+          "clean_tools": 2
+        },
+        {
+          "task_id": "held2_004_number_of_lis",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 1,
+          "clean_tools": 2
+        },
+        {
+          "task_id": "held2_005_word_ladder",
+          "base": "PASS",
+          "clean": "FAIL",
+          "outcome": "base_win",
+          "base_tools": 1,
+          "clean_tools": 8
+        },
+        {
+          "task_id": "held2_006_sliding_window_max",
+          "base": "FAIL",
+          "clean": "PASS",
+          "outcome": "clean_win",
+          "base_tools": 0,
+          "clean_tools": 3
+        },
+        {
+          "task_id": "held2_007_course_order",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 1,
+          "clean_tools": 1
+        },
+        {
+          "task_id": "held2_008_median_finder",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 2,
+          "clean_tools": 3
+        },
+        {
+          "task_id": "held2_009_next_permutation",
+          "base": "FAIL",
+          "clean": "FAIL",
+          "outcome": "both_fail",
+          "base_tools": 1,
+          "clean_tools": 3
+        },
+        {
+          "task_id": "held2_010_three_sum",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 2,
+          "clean_tools": 2
+        },
+        {
+          "task_id": "held2_011_valid_sudoku",
+          "base": "FAIL",
+          "clean": "FAIL",
+          "outcome": "both_fail",
+          "base_tools": 0,
+          "clean_tools": 2
+        },
+        {
+          "task_id": "held2_012_gas_station",
+          "base": "FAIL",
+          "clean": "PASS",
+          "outcome": "clean_win",
+          "base_tools": 1,
+          "clean_tools": 1
+        },
+        {
+          "task_id": "held2_013_decode_ways",
+          "base": "PASS",
+          "clean": "FAIL",
+          "outcome": "base_win",
+          "base_tools": 2,
+          "clean_tools": 3
+        },
+        {
+          "task_id": "held2_014_rotten_oranges",
+          "base": "FAIL",
+          "clean": "PASS",
+          "outcome": "clean_win",
+          "base_tools": 1,
+          "clean_tools": 1
+        },
+        {
+          "task_id": "held2_015_longest_consecutive",
+          "base": "PASS",
+          "clean": "PASS",
+          "outcome": "both_pass",
+          "base_tools": 1,
+          "clean_tools": 1
+        }
+      ],
+      "clean_only_wins": 3,
+      "base_only_wins": 2,
+      "mcnemar_p": 1.0
+    },
+    "caveat": "held2 shaped the fix design (adaptation caveat); descriptive only, never for generalisation claims (DESIGN §5)."
+  },
+  "historical_pimono": {
+    "O2_2026-11-20": {
+      "base": {
+        "pass": 21,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 4
+      },
+      "clean": {
+        "pass": 24,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 0
+      },
+      "mcnemar_p": 0.453125,
+      "clean_only_wins": 5,
+      "base_only_wins": 2
+    },
+    "O1_2026-11-20": {
+      "base": {
+        "pass": 21,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 4
+      },
+      "clean": {
+        "pass": 26,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 0
+      },
+      "mcnemar_p": 0.0625,
+      "clean_only_wins": 5,
+      "base_only_wins": 0
+    },
+    "R3_2026-11-25": {
+      "base": {
+        "pass": 23,
+        "scored": 30,
+        "infra": 0,
+        "text_only": 2
+      },
+      "clean": {
+        "pass": 27,
+        "scored": 29,
+        "infra": 1,
+        "text_only": 0
+      },
+      "mcnemar_p": 0.0625,
+      "clean_only_wins": 5,
+      "base_only_wins": 0
+    },
+    "pooled_3runs": {
+      "base": {
+        "pass": 65,
+        "scored": 90,
+        "text_only": 10,
+        "pass_rate": 0.7222222222222222,
+        "pass_ci95": [
+          0.6220477250293879,
+          0.8042031080531336
+        ]
+      },
+      "clean": {
+        "pass": 77,
+        "scored": 89,
+        "text_only": 0,
+        "pass_rate": 0.8651685393258427,
+        "pass_ci95": [
+          0.7789609654865195,
+          0.921157287992622
+        ]
+      }
+    },
+    "caveat": "3 repeats share the same 30 tasks — pooled counts are not independent samples; kept in the old reporting form (k/89, k/90); no p<0.05 claim from pooled (DESIGN §6).",
+    "crosscheck_vs_r3_3run_summary": {
+      "recorded": {
+        "base": "65/90",
+        "clean": "77/89"
+      },
+      "recomputed": {
+        "base": "65/90",
+        "clean": "77/89"
+      }
+    }
+  }
+}

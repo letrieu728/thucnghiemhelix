@@ -1,0 +1,20 @@
+--- ../r3-repeat-2026-11-25/verify_scoring.py	2026-11-25 04:22:42.714954441 +0000
++++ verify_scoring.py	2026-12-02 07:12:11.038906287 +0000
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env python3
+-"""Independent re-verification of step-3 scoring (offline, no GPU).
++"""Round-3 copy (2026-12-02): glob adapted to runs/<stage>/<sub>/<product>/<model>/<task>/ layout; logic identical.
++
++Independent re-verification of step-3 scoring (offline, no GPU).
+ 
+ Same logic as step-2 verify_scoring.py, adapted only for the 3-level
+ runs/<product>/<model>/<task>/ layout. For every run with a recorded
+@@ -32,7 +34,7 @@
+     tasks = {p["id"]: p for p in json.loads((LOG_DIR / "tasks.json").read_text())}
+     checked = skipped = mismatches = hash_mismatches = 0
+     problems = []
+-    for result_path in sorted((LOG_DIR / "runs-r3").glob("*/*/*/result.json")):
++    for result_path in sorted((LOG_DIR / "runs").glob("*/*/*/*/*/result.json")):
+         run_dir = result_path.parent
+         if ".attempt" in run_dir.name:
+             continue

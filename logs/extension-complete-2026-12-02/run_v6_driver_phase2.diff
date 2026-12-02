@@ -1,0 +1,51 @@
+--- logs/evolution-2026-11-18/step5-v6-fixtures/run_v6_driver.py	2026-11-18 09:07:42.137188136 +0000
++++ logs/extension-complete-2026-12-02/run_v6_driver_phase2.py	2026-12-02 05:27:29.746535561 +0000
+@@ -1,5 +1,15 @@
+ #!/usr/bin/env python3
+-"""Step 5 driver (2026-11-18): run GROUP-REGENERATED v6 fixtures through the
++"""Phase-2 driver (2026-12-02): step-5 run_v6_driver.py + ONLY the clean arm
++(DESIGN.md §4 of extension-complete-2026-12-02). Changes vs step 5, complete list:
++  - MODEL_IDS gains "clean" -> "helix-lora-clean";
++  - cells are (base, clean) fixture-major instead of (base, realtool);
++  - result.json "step" tag is "extension-complete-2026-12-02-phase2";
++  - this header note. Prompt build (original fixture prompt, NO O5 V1/V2
++    variants), parser, tool counting, mechanism extraction, classification
++    order, grading, rerun/resume semantics are byte-identical logic to step 5.
++The step-5 original is untouched; diff-verified 2026-12-02.
++
++Step 5 driver (2026-11-18): run GROUP-REGENERATED v6 fixtures through the
+ REAL assembled pi-mono harness + Modal vLLM endpoint (variant C +
+ helix-lora-realtool), score externally against the PRISTINE fixture test
+ file. See DESIGN.md in this directory (written BEFORE any GPU run).
+@@ -62,6 +72,7 @@
+ 
+ MODEL_IDS = {
+     "realtool": "helix-lora-realtool",
++    "clean": "helix-lora-clean",
+     "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ }
+ 
+@@ -453,7 +464,7 @@
+ 
+     result = {
+         "schema_version": 1,
+-        "step": "step5-v6-fixtures",
++        "step": "extension-complete-2026-12-02-phase2",
+         "fixture_label": "group-regenerated",
+         "product": PRODUCT,
+         "timestamp_start": start_iso,
+@@ -522,11 +533,11 @@
+ 
+     fixtures = load_fixtures()
+     by_id = {f["id"]: f for f in fixtures}
+-    # Fixture-major order: base then realtool per fixture.
+-    all_cells = [(f["id"], m) for f in fixtures for m in ("base", "realtool")]
++    # Fixture-major order: base then clean per fixture (Phase 2, DESIGN §4).
++    all_cells = [(f["id"], m) for f in fixtures for m in ("base", "clean")]
+ 
+     if args.cells == "pilot":
+-        selected = [(fixtures[0]["id"], "base"), (fixtures[0]["id"], "realtool")]
++        selected = [(fixtures[0]["id"], "base"), (fixtures[0]["id"], "clean")]
+     elif args.cells == "all":
+         selected = list(all_cells)
+     else:

@@ -1,0 +1,59 @@
+{
+  "design_basis": "extension-round3 DESIGN.md B1-B3 + extension-round3b ADDENDUM.md (pre-registered 2026-12-02)",
+  "contamination_check": "0 task_ids outside lcb_* (asserted in build_data_xfer.py)",
+  "sources": {
+    "old_pi_mono": "/home/hatch/workspace/helix-eval/logs/improvement-6usd-2026-11-20/o2-clean-retrain/data-clean (24 SFT + 5 DPO, verbatim; shim-parse verified 29/29 in REBUILD-fix)",
+    "round1_multi_harness": "/home/hatch/workspace/helix-eval/logs/extension-round3-2026-12-02/data-xfer-new (4 SFT + 2 DPO; extract_data_xfer.py round-3; shim-parse verified per example)",
+    "round2_multi_harness": "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/data-xfer-new2 (extract_data_xfer_r2.py; realtool temp-0.0 + clean temp-0.7 rejection sampling on lcb; shim-parse verified per example)"
+  },
+  "counts": {
+    "sft": 37,
+    "dpo": 7,
+    "sft_new": 13,
+    "dpo_new": 2,
+    "sft_round1": 4,
+    "sft_round2": 9,
+    "dpo_round1": 2,
+    "dpo_round2": 0
+  },
+  "sft_by_harness": {
+    "pi-mono": 24,
+    "hermes-agent": 10,
+    "opencode": 3
+  },
+  "dpo_by_harness": {
+    "pi-mono": 5,
+    "hermes-agent": 2
+  },
+  "kept_sft_task_ids": [
+    "lcb_001_two_sum",
+    "lcb_004_reverse_linked_list",
+    "lcb_005_binary_search",
+    "lcb_006_max_subarray",
+    "lcb_007_climbing_stairs",
+    "lcb_008_merge_intervals",
+    "lcb_010_number_of_islands",
+    "lcb_011_trap_rain_water",
+    "lcb_012_can_finish_courses",
+    "lcb_013_longest_palindromic_substring",
+    "lcb_014_daily_temperatures",
+    "lcb_015_word_search",
+    "lcb_016_partition_equal_subset",
+    "lcb_017_merge_k_sorted_lists",
+    "lcb_018_decode_string",
+    "lcb_020_min_jumps"
+  ],
+  "kept_dpo_task_ids": [
+    "lcb_004_reverse_linked_list",
+    "lcb_005_binary_search",
+    "lcb_008_merge_intervals",
+    "lcb_010_number_of_islands",
+    "lcb_012_can_finish_courses",
+    "lcb_015_word_search"
+  ],
+  "dropped_at_merge": [],
+  "data_sha256": {
+    "sft_data.jsonl": "55dfbb841e516f9516846e2fcca115446f1ca6f67a1ab1f7c006c519fc0b468d",
+    "dpo_pairs.jsonl": "55676b32325f8412ee3ac560fc2164f3eabee37ee08f93a53ebe149f69eaa4fd"
+  }
+}

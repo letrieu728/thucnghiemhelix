@@ -1,0 +1,209 @@
+{
+  "format_note": "Assistant content = model-generated parts only (text verbatim + tool calls in Hermes <tool_call> format); tool_result parts dropped; workspace absolute paths normalized to relative. See script header for evidence. Shim-parse verified per example against structured parts.",
+  "system_prompt": "You are an expert autonomous software engineer. Write concise, optimal, robust, and well-tested code that precisely fulfills the user requirements.",
+  "known_tools": [
+    "bash",
+    "edit",
+    "read",
+    "write"
+  ],
+  "excluded": "none at extraction; cumulative yield gate applied by caller (ADDENDUM §2: round-1 4 + round-2 new >=6 SFT).",
+  "sft_count": 9,
+  "sft_exact_duplicates_dropped": 0,
+  "dpo_count": 0,
+  "roots": [
+    "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/runs/collect2a",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/runs/collect2b",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/runs/collect2c"
+  ],
+  "sft": [
+    {
+      "task_id": "lcb_004_reverse_linked_list",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1766
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1170
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1618
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 1542
+    },
+    {
+      "task_id": "lcb_013_longest_palindromic_substring",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 972
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "hermes-agent",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 958
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "opencode",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 652
+    },
+    {
+      "task_id": "lcb_008_merge_intervals",
+      "harness_source": "opencode",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 743
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "opencode",
+      "source_model": "realtool",
+      "arm_tag": "realtool",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 594
+    }
+  ],
+  "dpo": []
+}

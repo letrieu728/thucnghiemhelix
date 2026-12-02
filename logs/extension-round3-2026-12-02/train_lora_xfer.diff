@@ -1,0 +1,33 @@
+--- ../improvement-6usd-2026-11-20/o2-clean-retrain/train_lora_clean.py	2026-11-20 13:40:25.110672128 +0000
++++ train_lora_xfer.py	2026-12-02 08:09:06.468101147 +0000
+@@ -32,6 +32,12 @@
+ Effective configuration lives in the defaults below; configs/lora_config.yaml
+ mirrors them and tests/test_pipeline.py fails if the two drift apart.
+ 
++XFER COPY (2026-12-02): identical to the O2-clean script
++(train_lora_clean.py, 2026-11-20) EXCEPT two lines: LOCAL_DATA_DIR ->
++round-3 data-xfer dir; final_adapter_dir -> helix-lora-xfer (NEVER
++overwrite helix-lora-final, helix-lora-realtool or helix-lora-clean).
++All hyperparameters, validation, and provenance checks unchanged.
++
+ O2-CLEAN COPY (2026-11-20): identical to the REBUILD-fix script
+ (train_lora_realtool.py, 2026-11-18) EXCEPT two lines:
+   1. LOCAL_DATA_DIR -> the O2 data-clean dir (lcb_* subset of fix data).
+@@ -80,7 +86,7 @@
+ 
+ # Mount local processed data into container
+ # REBUILD-FIX: data dir for real-harness traces (was: Path(__file__).parent.parent / "data" / "processed")
+-LOCAL_DATA_DIR = Path("/home/hatch/workspace/helix-eval/logs/improvement-6usd-2026-11-20/o2-clean-retrain/data-clean")
++LOCAL_DATA_DIR = Path("/home/hatch/workspace/helix-eval/logs/extension-round3-2026-12-02/data-xfer")
+ training_image = training_image.add_local_dir(LOCAL_DATA_DIR, remote_path="/data/processed")
+ 
+ 
+@@ -256,7 +262,7 @@
+     sft_file = Path("/data/processed/sft_data.jsonl")
+     dpo_file = Path("/data/processed/dpo_pairs.jsonl")
+     # REBUILD-FIX: separate adapter name; NEVER overwrite round-2 helix-lora-final
+-    final_adapter_dir = os.path.join(MOUNT_PATH, "helix-lora-clean")
++    final_adapter_dir = os.path.join(MOUNT_PATH, "helix-lora-xfer")
+ 
+     # --------------------------------------------------------------------------
+     # Stage 1: Supervised Fine-Tuning (SFT)

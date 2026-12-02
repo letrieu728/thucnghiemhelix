@@ -1,0 +1,16 @@
+40a41,47
+> ROUND-3C COPY (2026-12-02): identical to the round-3b xfer copy EXCEPT
+> LOCAL_DATA_DIR -> extension-round3c-2026-12-02/data-xfer2 (round-3b
+> data-xfer + round-3 multi-harness extraction per ADDENDUM.md) and
+> final_adapter_dir -> helix-lora-xfer2 (NEVER overwrite helix-lora-final,
+> helix-lora-realtool, helix-lora-clean or helix-lora-xfer). All
+> hyperparameters, validation, and provenance checks unchanged.
+> 
+93c100
+< LOCAL_DATA_DIR = Path("/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/data-xfer")
+---
+> LOCAL_DATA_DIR = Path("/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/data-xfer2")
+269c276
+<     final_adapter_dir = os.path.join(MOUNT_PATH, "helix-lora-xfer")
+---
+>     final_adapter_dir = os.path.join(MOUNT_PATH, "helix-lora-xfer2")

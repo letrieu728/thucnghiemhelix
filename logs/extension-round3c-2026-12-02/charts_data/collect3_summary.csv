@@ -1,0 +1,11 @@
+harness,arm_tag,method,pass,scored,rate,ci_lo,ci_hi,text_only,text_only_rate,pass_with_tools
+opencode,xfer-t0,xfer temp 0.0,5,20,0.2500,0.1119,0.4687,10,0.5000,5
+opencode,xfer07-s1,xfer temp 0.7 s1,3,20,0.1500,0.0524,0.3604,12,0.6000,3
+opencode,xfer07-s2,xfer temp 0.7 s2,8,20,0.4000,0.2188,0.6134,10,0.5000,8
+opencode,clean07-s1,clean temp 0.7 s1,1,20,0.0500,0.0089,0.2361,18,0.9000,1
+opencode,clean07-s2,clean temp 0.7 s2,0,20,0.0000,0.0000,0.1611,17,0.8500,0
+hermes-agent,xfer-t0,xfer temp 0.0,11,20,0.5500,0.3421,0.7418,5,0.2500,11
+hermes-agent,xfer07-s1,xfer temp 0.7 s1,8,20,0.4000,0.2188,0.6134,9,0.4500,8
+hermes-agent,xfer07-s2,xfer temp 0.7 s2,9,20,0.4500,0.2582,0.6579,5,0.2500,9
+hermes-agent,clean07-s1,clean temp 0.7 s1,3,20,0.1500,0.0524,0.3604,16,0.8000,3
+hermes-agent,clean07-s2,clean temp 0.7 s2,2,20,0.1000,0.0279,0.3010,11,0.5500,2

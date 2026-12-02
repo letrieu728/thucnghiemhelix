@@ -1,0 +1,17 @@
+fixture_id,base_class,clean_class,base_participation,clean_participation,base_tools,clean_tools,base_read,clean_read,base_edit,clean_edit,base_ran_test,clean_ran_test
+livecodebench-v6-000-abc387-b,FAIL,FAIL,True,False,1,0,True,False,False,False,False,False
+livecodebench-v6-006-abc388-g,FAIL,FAIL,True,False,1,0,True,False,False,False,False,False
+livecodebench-v6-012-abc389-b,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-018-abc390-g,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-024-abc391-d,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-030-abc392-a,FAIL,FAIL,False,True,0,5,False,False,False,True,False,True
+livecodebench-v6-037-abc393-f,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-043-abc394-f,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-049-abc395-f,FAIL,FAIL,False,True,0,3,False,True,False,False,False,True
+livecodebench-v6-055-abc396-f,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-063-abc397-g,FAIL,FAIL,False,True,0,1,False,True,False,False,False,False
+livecodebench-v6-070-abc398-a,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-076-abc399-c,FAIL,FAIL,False,False,0,0,False,False,False,False,False,False
+livecodebench-v6-082-abc400-b,FAIL,FAIL,False,True,0,2,False,False,False,False,False,True
+livecodebench-v6-090-arc191-a,FAIL,FAIL,True,False,2,0,True,False,False,False,True,False
+livecodebench-v6-096-arc193-a,FAIL,FAIL,True,False,1,0,True,False,False,False,False,False

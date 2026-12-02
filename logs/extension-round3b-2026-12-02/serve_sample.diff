@@ -1,0 +1,32 @@
+--- /home/hatch/workspace/helix-eval/logs/r3-repeat-2026-11-25/01_modal_vllm_rebuild_C_clean.py	2026-11-25 04:21:59.079859794 +0000
++++ 01_modal_vllm_rebuild_C_sample.py	2026-12-02 09:45:16.444881369 +0000
+@@ -773,6 +773,13 @@
+             if fn.get("name"):
+                 known_tools.append(fn["name"])
+         payload["stream"] = False
++        # ROUND-3B SAMPLING VARIANT (2026-12-02): force temperature=0.7 for
++        # helix-lora-clean requests ONLY (rejection sampling, collection
++        # round 2 stages 2b/2c). All other models pass through unchanged.
++        # Deployed only during sampling stages; standard script redeployed
++        # for eval. See ADDENDUM.md in extension-round3b-2026-12-02/.
++        if payload.get("model") == "helix-lora-clean":
++            payload["temperature"] = 0.7
+ 
+         async with httpx.AsyncClient(base_url=target, timeout=300.0) as client:
+             rp = await client.post(
+@@ -804,13 +811,14 @@
+                 resp_body, known_tools
+             )
+         print(
+-            "[proxy] chat_completions model=%s tools=%s stream=%s shim_calls=%d normalized_keys=%d"
++            "[proxy] chat_completions model=%s tools=%s stream=%s shim_calls=%d normalized_keys=%d temperature=%s"
+             % (
+                 payload.get("model"),
+                 ",".join(known_tools) or "-",
+                 want_stream,
+                 n_calls,
+                 n_norm,
++                payload.get("temperature"),
+             ),
+             flush=True,
+         )

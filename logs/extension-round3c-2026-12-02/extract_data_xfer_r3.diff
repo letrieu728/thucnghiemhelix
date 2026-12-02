@@ -1,0 +1,137 @@
+2c2,21
+< """Round-3b copy (2026-12-02): extract SFT/DPO from collection ROUND 2
+---
+> """Round-3c copy (2026-12-02): extract SFT/DPO from collection ROUND 3
+> (runs/collect3a|collect3b-s1|collect3b-s2|collect3c-s1|collect3c-s2/
+> <product>/<arm>/<task>/) for helix-lora-xfer2, per ADDENDUM.md in
+> extension-round3c-2026-12-02/. Same extraction rules as the round-3b r2
+> copy (SFT = PASS + >=1 tool call; DPO = same task+harness, chosen
+> PASS+tools, rejected FAIL+0 tools, same prompt sha; Hermes <tool_call>
+> reconstruction; tool_result dropped; path normalization; shim-parse
+> verified per example). Differences vs the r2 copy ONLY: (1) sources =
+> round-3 roots with arm tags (xfer-t0 / xfer07-s1 / xfer07-s2 /
+> clean07-s1 / clean07-s2); (2) SFT deduped by sha256(task_id + assistant
+> content) WITHIN round 3 and against round-3b data-xfer SFT (37) — only
+> NEW examples are written; (3) DPO at most 1 pair per (product, task),
+> candidates in preference order [xfer-t0, xfer07-s1, xfer07-s2,
+> clean07-s1, clean07-s2] for both chosen and rejected, deduped against
+> round-3b data-xfer DPO (7) by sha256(task_id + chosen + rejected);
+> (4) output dir data-xfer-new3/; (5) yield gate (>=10 NEW multi-harness
+> SFT, cumulative >=23 vs round-3b's 13) applied by the caller per
+> ADDENDUM §2.
+> 
+> Round-3b copy (2026-12-02): extract SFT/DPO from collection ROUND 2
+76a96
+> EV3C = Path("/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02")
+78,79c98,99
+< # Round-2 collection roots with arm tags (ADDENDUM §1). Missing roots are
+< # skipped (stage not run because the cumulative gate was already met).
+---
+> # Round-3 collection roots with arm tags (ADDENDUM §1). Missing roots are
+> # skipped (stage not run).
+81,83c101,105
+<     ("realtool", EV3B / "runs/collect2a"),
+<     ("clean-s1", EV3B / "runs/collect2b"),
+<     ("clean-s2", EV3B / "runs/collect2c"),
+---
+>     ("xfer-t0", EV3C / "runs/collect3a"),
+>     ("xfer07-s1", EV3C / "runs/collect3b-s1"),
+>     ("xfer07-s2", EV3C / "runs/collect3b-s2"),
+>     ("clean07-s1", EV3C / "runs/collect3c-s1"),
+>     ("clean07-s2", EV3C / "runs/collect3c-s2"),
+86c108
+< OUT = EV3B / "data-xfer-new2"
+---
+> OUT = EV3C / "data-xfer-new3"
+166c188,192
+<     sft_records, manifest_sft = [], []
+---
+>     # Round-3c: seed the dedupe set with round-3b data-xfer SFT keys so
+>     # only NEW examples (not already in xfer's training data) are kept.
+>     def _sft_key(task_id, content):
+>         return hashlib.sha256((task_id + "\n" + content).encode()).hexdigest()
+> 
+167a194,201
+>     _old_sft_path = EV3B / "data-xfer/sft_data.jsonl"
+>     for _line in _old_sft_path.read_text(encoding="utf-8").splitlines():
+>         if _line.strip():
+>             _rec = json.loads(_line)
+>             seen_sft.add(_sft_key(_rec["task_id"], _rec["messages"][-1]["content"]))
+>     print(f"Seeded SFT dedupe set with {len(seen_sft)} keys from round-3b data-xfer")
+>     unverifiable = []  # round-3c: shim-unverifiable reconstructions, excluded + logged
+>     sft_records, manifest_sft = [], []
+168a203
+>     n_dup_cross = 0
+187c222,227
+<         # Shim-parse verification: parsed calls must equal expected calls
+---
+>         # Shim-parse verification: parsed calls must equal expected calls.
+>         # Round-3c deviation from round-3b's assert: a trace whose
+>         # reconstruction does NOT round-trip through the production shim
+>         # parser (e.g. it uses a harness tool the shim does not know,
+>         # such as hermes-agent's `echo`) cannot serve as a verified
+>         # training target; exclude it, count it, log it (see manifest).
+190,191c230,235
+<         assert parsed_simple == expected_calls, (
+<             f"shim parse mismatch {product} {task_id} {arm_tag}:\nparsed={parsed_simple}\nexpected={expected_calls}")
+---
+>         if parsed_simple != expected_calls:
+>             unverifiable.append({"loop": "sft", "product": product, "task_id": task_id,
+>                                  "arm_tag": arm_tag, "run_dir": str(rec["run_dir"]),
+>                                  "expected": expected_calls, "parsed": parsed_simple})
+>             print(f"UNVERIFIABLE SFT skipped {product} {task_id} {arm_tag}")
+>             continue
+193,194c237,239
+<         # Dedupe exact (task_id, assistant content) — sampling can repeat
+<         dedupe_key = hashlib.sha256((task_id + "\n" + content).encode()).hexdigest()
+---
+>         # Dedupe exact (task_id, assistant content) — sampling can repeat;
+>         # also deduped against round-3b data-xfer (seeded above).
+>         dedupe_key = _sft_key(task_id, content)
+220c265
+<     print(f"SFT candidates (new, deduped): {len(sft_records)} (exact duplicates dropped: {n_dup})")
+---
+>     print(f"SFT candidates (NEW vs round-3b data-xfer, deduped): {len(sft_records)} (duplicates dropped: {n_dup})")
+225c270
+<     PREFERENCE = ("realtool", "clean-s1", "clean-s2")
+---
+>     PREFERENCE = ("xfer-t0", "xfer07-s1", "xfer07-s2", "clean07-s1", "clean07-s2")
+226a272,280
+>     _old_dpo_keys = set()
+>     _old_dpo_path = EV3B / "data-xfer/dpo_pairs.jsonl"
+>     for _line in _old_dpo_path.read_text(encoding="utf-8").splitlines():
+>         if _line.strip():
+>             _rec = json.loads(_line)
+>             _old_dpo_keys.add(hashlib.sha256(
+>                 (_rec["task_id"] + "\n" + _rec["chosen"] + "\n" + _rec["rejected"]).encode()
+>             ).hexdigest())
+>     print(f"Seeded DPO dedupe set with {len(_old_dpo_keys)} keys from round-3b data-xfer")
+247c301,306
+<             assert parsed_simple == expected_calls, f"shim parse mismatch DPO {product} {task_id} {arm_tag}"
+---
+>             if parsed_simple != expected_calls:
+>                 unverifiable.append({"loop": "dpo", "product": product, "task_id": task_id,
+>                                      "arm_tag": arm_tag, "run_dir": str(rec["run_dir"]),
+>                                      "expected": expected_calls, "parsed": parsed_simple})
+>                 print(f"UNVERIFIABLE DPO candidate skipped {product} {task_id} {arm_tag}")
+>                 continue
+273a333,338
+>         # Round-3c: skip pairs already present in round-3b data-xfer DPO.
+>         _pair_key = hashlib.sha256(
+>             (task_id + "\n" + chosen["content"] + "\n" + rejected["content"]).encode()
+>         ).hexdigest()
+>         if _pair_key in _old_dpo_keys:
+>             continue
+310c375
+<         "excluded": "none at extraction; cumulative yield gate applied by caller (ADDENDUM §2: round-1 4 + round-2 new >=6 SFT).",
+---
+>         "excluded": "Shim-unverifiable reconstructions (round-3c: trace uses a tool the production shim parser does not know, e.g. hermes-agent `echo`; reconstruction does not round-trip) are excluded and listed under `unverifiable_excluded`; yield gate applied by caller (ADDENDUM §2: round-3 NEW multi-harness SFT >=10, cumulative >=23 vs round-3b's 13). SFT/DPO already in round-3b data-xfer are deduped out (not NEW).",
+313a379,380
+>         "unverifiable_excluded_count": len(unverifiable),
+>         "unverifiable_excluded": unverifiable,
+318,319c385,386
+<     (OUT / "manifest_new2.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+<     print(f"Wrote {OUT}/sft_data.jsonl, dpo_pairs.jsonl, manifest_new2.json")
+---
+>     (OUT / "manifest_new3.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+>     print(f"Wrote {OUT}/sft_data.jsonl, dpo_pairs.jsonl, manifest_new3.json")

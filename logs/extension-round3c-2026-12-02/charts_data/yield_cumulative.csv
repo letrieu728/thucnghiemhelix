@@ -1,0 +1,12 @@
+source,harness,arm_tag,sft_new,dpo_new
+round3b_cumulative,hermes-agent,rounds1-2,10,2
+round3b_cumulative,opencode,rounds1-2,3,0
+round3_new,opencode,xfer-t0,5,9
+round3_new,opencode,xfer07-s1,3,6
+round3_new,opencode,xfer07-s2,8,7
+round3_new,opencode,clean07-s1,1,2
+round3_new,hermes-agent,xfer-t0,11,12
+round3_new,hermes-agent,xfer07-s1,8,6
+round3_new,hermes-agent,xfer07-s2,9,4
+round3_new,hermes-agent,clean07-s2,2,0
+round3_new,hermes-agent,clean07-s1,3,4

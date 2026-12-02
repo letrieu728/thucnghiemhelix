@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-02T10:03:32.630896+00:00",
+  "extractor": "build_data_xfer.py (round-3b, 2026-12-02): old pi-mono lcb data (data-clean, REBUILD-fix extraction, shim-parse verified) + round-1 opencode/hermes-agent lcb traces (extract_data_xfer.py, round-3) + round-2 opencode/hermes-agent lcb traces (extract_data_xfer_r2.py; realtool temp-0.0 + clean temp-0.7 rejection sampling; Hermes <tool_call> reconstruction, shim-parse verified per example); live real-harness traces only; train tasks (lcb_*) only",
+  "allow_dry_run": false,
+  "live_traces_kept": 44,
+  "dry_run_traces_present": 0,
+  "dry_run_traces_skipped": 0,
+  "tasks": [
+    "lcb_001_two_sum",
+    "lcb_004_reverse_linked_list",
+    "lcb_005_binary_search",
+    "lcb_006_max_subarray",
+    "lcb_007_climbing_stairs",
+    "lcb_008_merge_intervals",
+    "lcb_010_number_of_islands",
+    "lcb_011_trap_rain_water",
+    "lcb_012_can_finish_courses",
+    "lcb_013_longest_palindromic_substring",
+    "lcb_014_daily_temperatures",
+    "lcb_015_word_search",
+    "lcb_016_partition_equal_subset",
+    "lcb_017_merge_k_sorted_lists",
+    "lcb_018_decode_string",
+    "lcb_020_min_jumps"
+  ],
+  "counts": {
+    "sft": 37,
+    "dpo": 7
+  },
+  "data_sha256": {
+    "sft_data.jsonl": "55dfbb841e516f9516846e2fcca115446f1ca6f67a1ab1f7c006c519fc0b468d",
+    "dpo_pairs.jsonl": "55676b32325f8412ee3ac560fc2164f3eabee37ee08f93a53ebe149f69eaa4fd"
+  }
+}

@@ -1,0 +1,1698 @@
+{
+  "format_note": "Assistant content = model-generated parts only (text verbatim + tool calls in Hermes <tool_call> format); tool_result parts dropped; workspace absolute paths normalized to relative. See script header for evidence. Shim-parse verified per example against structured parts.",
+  "system_prompt": "You are an expert autonomous software engineer. Write concise, optimal, robust, and well-tested code that precisely fulfills the user requirements.",
+  "known_tools": [
+    "bash",
+    "edit",
+    "read",
+    "write"
+  ],
+  "excluded": "Shim-unverifiable reconstructions (round-3c: trace uses a tool the production shim parser does not know, e.g. hermes-agent `echo`; reconstruction does not round-trip) are excluded and listed under `unverifiable_excluded`; yield gate applied by caller (ADDENDUM §2: round-3 NEW multi-harness SFT >=10, cumulative >=23 vs round-3b's 13). SFT/DPO already in round-3b data-xfer are deduped out (not NEW).",
+  "sft_count": 50,
+  "sft_exact_duplicates_dropped": 0,
+  "dpo_count": 25,
+  "unverifiable_excluded_count": 1,
+  "unverifiable_excluded": [
+    {
+      "loop": "dpo",
+      "product": "hermes-agent",
+      "task_id": "lcb_009_word_break",
+      "arm_tag": "xfer-t0",
+      "run_dir": "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3a/hermes-agent/xfer/lcb_009_word_break",
+      "expected": [
+        {
+          "name": "edit",
+          "arguments": {
+            "insertion": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "old_text": "",
+            "new_text": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        },
+        {
+          "name": "echo",
+          "arguments": {
+            "text": "Failed to edit solution.py. Please ensure the path and content are correct."
+          }
+        },
+        {
+          "name": "write",
+          "arguments": {
+            "content": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        }
+      ],
+      "parsed": [
+        {
+          "name": "edit",
+          "arguments": {
+            "insertion": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        },
+        {
+          "name": "edit",
+          "arguments": {
+            "old_text": "",
+            "new_text": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        },
+        {
+          "name": "write",
+          "arguments": {
+            "content": "def word_break(s: str, word_dict: list[str]) -> list[str]:\n    # Implementation goes here\n    pass",
+            "path": "solution.py"
+          }
+        }
+      ]
+    }
+  ],
+  "roots": [
+    "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3a",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3b-s1",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3b-s2",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3c-s1",
+    "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/runs/collect3c-s2"
+  ],
+  "sft": [
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1113
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 1639
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 790
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "arm_tag": "clean07-s2",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1074
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1935
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1648
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 718
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 788
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1459
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "arm_tag": "clean07-s2",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 875
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 656
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 1552
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 6,
+      "tools": [
+        "edit",
+        "edit",
+        "write",
+        "bash",
+        "edit",
+        "bash"
+      ],
+      "path_replacements": 4,
+      "assistant_chars": 1667
+    },
+    {
+      "task_id": "lcb_008_merge_intervals",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 833
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 765
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 935
+    },
+    {
+      "task_id": "lcb_011_trap_rain_water",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "arm_tag": "clean07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 3188
+    },
+    {
+      "task_id": "lcb_011_trap_rain_water",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1217
+    },
+    {
+      "task_id": "lcb_011_trap_rain_water",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 791
+    },
+    {
+      "task_id": "lcb_012_can_finish_courses",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 2430
+    },
+    {
+      "task_id": "lcb_012_can_finish_courses",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 2074
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1420
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "arm_tag": "clean07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 2107
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 896
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 898
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 654
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 854
+    },
+    {
+      "task_id": "lcb_017_merge_k_sorted_lists",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 5,
+      "tools": [
+        "edit",
+        "edit",
+        "edit",
+        "write",
+        "bash"
+      ],
+      "path_replacements": 4,
+      "assistant_chars": 4776
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "arm_tag": "clean07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1799
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 4,
+      "tools": [
+        "edit",
+        "edit",
+        "write",
+        "bash"
+      ],
+      "path_replacements": 4,
+      "assistant_chars": 2174
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1757
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1505
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "hermes-agent",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 2461
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 638
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 576
+    },
+    {
+      "task_id": "lcb_003_lru_cache",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 1402
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 995
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 7,
+      "tools": [
+        "edit",
+        "write",
+        "write",
+        "bash",
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 2344
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 859
+    },
+    {
+      "task_id": "lcb_008_merge_intervals",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s1",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "write",
+        "bash",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 794
+    },
+    {
+      "task_id": "lcb_013_longest_palindromic_substring",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 960
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "opencode",
+      "source_model": "clean",
+      "arm_tag": "clean07-s1",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 865
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 766
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "edit",
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 966
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 572
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 3,
+      "tools": [
+        "edit",
+        "write",
+        "bash"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 1884
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 757
+    },
+    {
+      "task_id": "lcb_019_permutations_unique",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 606
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer-t0",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 0,
+      "assistant_chars": 739
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "opencode",
+      "source_model": "xfer",
+      "arm_tag": "xfer07-s2",
+      "part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 718
+    }
+  ],
+  "dpo": [
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_008_merge_intervals",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer07-s1",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_012_can_finish_courses",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s2",
+      "chosen_part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s2",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s1",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_017_merge_k_sorted_lists",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "hermes-agent",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s2",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_001_two_sum",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s2",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_003_lru_cache",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_006_max_subarray",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s1",
+      "rejected_arm_tag": "xfer07-s2",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_008_merge_intervals",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s1",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_013_longest_palindromic_substring",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_014_daily_temperatures",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_015_word_search",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_016_partition_equal_subset",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_018_decode_string",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "clean",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "clean07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_019_permutations_unique",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer07-s2",
+      "rejected_arm_tag": "xfer-t0",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    },
+    {
+      "task_id": "lcb_020_min_jumps",
+      "harness_source": "opencode",
+      "chosen_source": "xfer",
+      "rejected_source": "xfer",
+      "chosen_arm_tag": "xfer-t0",
+      "rejected_arm_tag": "xfer07-s1",
+      "chosen_part_types": [
+        "custom",
+        "reasoning",
+        "tool_call",
+        "tool_result",
+        "text",
+        "custom"
+      ],
+      "rejected_part_types": [
+        "custom",
+        "reasoning",
+        "text",
+        "custom"
+      ]
+    }
+  ]
+}

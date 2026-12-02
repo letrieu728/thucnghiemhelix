@@ -1,0 +1,11 @@
+2026-12-02T08:04:34+00:00 model=clean task=held3_001_valid_anagram archived=held3_001_valid_anagram.attempt1 reason=harness_error; first attempt interrupted by runtime restart
+2026-12-02T08:05:01+00:00 model=clean task=held3_006_longest_substring_no_repeat archived=held3_006_longest_substring_no_repeat.attempt1 reason=harness_error after 8 steps (339.77s)
+2026-12-02T08:05:32+00:00 model=clean task=held4_004_rotate_array archived=held4_004_rotate_array.attempt1 reason=harness_error
+2026-12-02T08:05:51+00:00 model=clean task=held4_007_min_stack archived=held4_007_min_stack.attempt1 reason=cli_timeout_600s
+2026-12-02T08:22:14+00:00 model=base task=held4_013_max_path_sum archived=held4_013_max_path_sum.attempt1 reason=harness_error
+2026-12-02T09:07:59+00:00 model=clean task=held3_004_group_anagrams archived=held3_004_group_anagrams.attempt1 reason=harness_error
+2026-12-02T09:08:17+00:00 model=clean task=held3_012_min_window_substring archived=held3_012_min_window_substring.attempt1 reason=harness_error
+2026-12-02T09:08:54+00:00 model=clean task=held4_003_longest_common_prefix archived=held4_003_longest_common_prefix.attempt1 reason=harness_error
+2026-12-02T09:09:18+00:00 model=clean task=held4_004_rotate_array archived=held4_004_rotate_array.attempt1 reason=harness_error
+2026-12-02T09:09:46+00:00 model=clean task=held4_009_level_order archived=held4_009_level_order.attempt1 reason=harness_error
+2026-12-02T09:29:13+00:00 model=base task=lcb_013_longest_palindromic_substring archived=lcb_013_longest_palindromic_substring.attempt1 reason=harness_error

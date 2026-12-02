@@ -1,0 +1,98 @@
+2c2,10
+< """Build data-xfer/ for helix-lora-xfer training (round-3b, 2026-12-02).
+---
+> """Build data-xfer2/ for helix-lora-xfer2 training (round-3c fix round,
+> 2026-12-02). Merges round-3b data-xfer (37 SFT + 7 DPO, verbatim lines)
+> with round-3 multi-harness extraction (data-xfer-new3/, from
+> extract_data_xfer_r3.py; already deduped against data-xfer at extraction,
+> re-deduped here by sha256(task_id + assistant content) as a safety net).
+> Writes data-xfer2/sft_data.jsonl, dpo_pairs.jsonl, manifest.json,
+> provenance.json. Refuses to run if any record's task_id is not lcb_*.
+> 
+> Round-3b header: Build data-xfer/ for helix-lora-xfer training (round-3b, 2026-12-02).
+26,30c34,37
+< EV = Path("/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02")
+< OLD = Path("/home/hatch/workspace/helix-eval/logs/improvement-6usd-2026-11-20/o2-clean-retrain/data-clean")
+< NEW1 = Path("/home/hatch/workspace/helix-eval/logs/extension-round3-2026-12-02/data-xfer-new")
+< NEW2 = EV / "data-xfer-new2"
+< OUT = EV / "data-xfer"
+---
+> EV = Path("/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02")
+> OLD = Path("/home/hatch/workspace/helix-eval/logs/extension-round3b-2026-12-02/data-xfer")
+> NEW3 = EV / "data-xfer-new3"
+> OUT = EV / "data-xfer2"
+45,50c52,54
+<     new1_sft = read_jsonl(NEW1 / "sft_data.jsonl")
+<     new1_dpo = read_jsonl(NEW1 / "dpo_pairs.jsonl")
+<     new2_sft = read_jsonl(NEW2 / "sft_data.jsonl")
+<     new2_dpo = read_jsonl(NEW2 / "dpo_pairs.jsonl")
+<     assert len(old_sft) == 24 and len(old_dpo) == 5, (len(old_sft), len(old_dpo))
+<     assert len(new1_sft) == 4 and len(new1_dpo) == 2, (len(new1_sft), len(new1_dpo))
+---
+>     new3_sft = read_jsonl(NEW3 / "sft_data.jsonl")
+>     new3_dpo = read_jsonl(NEW3 / "dpo_pairs.jsonl")
+>     assert len(old_sft) == 37 and len(old_dpo) == 7, (len(old_sft), len(old_dpo))
+58c62
+<     for rec in old_sft + new1_sft + new2_sft:
+---
+>     for rec in old_sft + new3_sft:
+65,67c69,84
+<     new_sft = new1_sft + new2_sft
+<     dpo = old_dpo + new1_dpo + new2_dpo
+<     new_dpo = new1_dpo + new2_dpo
+---
+>     new_sft = new3_sft
+>     # DPO dedupe by sha256(task_id + chosen + rejected) as a safety net.
+>     def dpo_key(rec):
+>         return hashlib.sha256(
+>             (rec["task_id"] + "\n" + rec["chosen"] + "\n" + rec["rejected"]).encode()
+>         ).hexdigest()
+> 
+>     dpo, seen_dpo, dropped_dpo = [], set(), []
+>     for rec in old_dpo + new3_dpo:
+>         k = dpo_key(rec)
+>         if k in seen_dpo:
+>             dropped_dpo.append(rec["task_id"])
+>             continue
+>         seen_dpo.add(k)
+>         dpo.append(rec)
+>     new_dpo = new3_dpo
+90,91c107,108
+<         "design_basis": "extension-round3 DESIGN.md B1-B3 + extension-round3b ADDENDUM.md (pre-registered 2026-12-02)",
+<         "contamination_check": "0 task_ids outside lcb_* (asserted in build_data_xfer.py)",
+---
+>         "design_basis": "extension-round3 DESIGN.md B1-B3 + extension-round3c ADDENDUM.md (pre-registered 2026-12-02)",
+>         "contamination_check": "0 task_ids outside lcb_* (asserted in build_data_xfer2.py)",
+93,95c110,111
+<             "old_pi_mono": str(OLD) + " (24 SFT + 5 DPO, verbatim; shim-parse verified 29/29 in REBUILD-fix)",
+<             "round1_multi_harness": str(NEW1) + " (4 SFT + 2 DPO; extract_data_xfer.py round-3; shim-parse verified per example)",
+<             "round2_multi_harness": str(NEW2) + " (extract_data_xfer_r2.py; realtool temp-0.0 + clean temp-0.7 rejection sampling on lcb; shim-parse verified per example)",
+---
+>             "round3b_data_xfer": str(OLD) + " (37 SFT + 7 DPO, verbatim; shim-parse verified per example in rounds 1-2 extraction)",
+>             "round3_multi_harness": str(NEW3) + " (extract_data_xfer_r3.py; xfer temp-0.0 + xfer/clean temp-0.7 rejection sampling on lcb; shim-parse verified per example; deduped vs data-xfer)",
+98,100c114,116
+<                    "sft_new": len(new_sft), "dpo_new": len(new_dpo),
+<                    "sft_round1": len(new1_sft), "sft_round2": len(new2_sft),
+<                    "dpo_round1": len(new1_dpo), "dpo_round2": len(new2_dpo)},
+---
+>                    "sft_new_round3": len(new_sft), "dpo_new_round3": len(new_dpo),
+>                    "sft_old": len(old_sft), "dpo_old": len(old_dpo),
+>                    "dpo_dropped_at_merge": dropped_dpo},
+116,121c132,137
+<         "extractor": ("build_data_xfer.py (round-3b, 2026-12-02): old pi-mono lcb data "
+<                       "(data-clean, REBUILD-fix extraction, shim-parse verified) + round-1 "
+<                       "opencode/hermes-agent lcb traces (extract_data_xfer.py, round-3) + "
+<                       "round-2 opencode/hermes-agent lcb traces (extract_data_xfer_r2.py; "
+<                       "realtool temp-0.0 + clean temp-0.7 rejection sampling; Hermes "
+<                       "<tool_call> reconstruction, shim-parse verified per example); "
+---
+>         "extractor": ("build_data_xfer2.py (round-3c, 2026-12-02): round-3b data-xfer "
+>                       "(37 SFT + 7 DPO; pi-mono lcb + round-1/2 opencode/hermes-agent lcb "
+>                       "traces, shim-parse verified) + round-3 opencode/hermes-agent lcb "
+>                       "traces (extract_data_xfer_r3.py; xfer temp-0.0 + xfer/clean temp-0.7 "
+>                       "rejection sampling; Hermes <tool_call> reconstruction, shim-parse "
+>                       "verified per example; deduped vs data-xfer); "
+133c149
+<     print(f"data-xfer built: SFT {len(sft)} (new {len(new_sft)}), DPO {len(dpo)} (new {len(new_dpo)})")
+---
+>     print(f"data-xfer2 built: SFT {len(sft)} (new round3 {len(new_sft)}), DPO {len(dpo)} (new round3 {len(new_dpo)})")

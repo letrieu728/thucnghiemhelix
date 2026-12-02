@@ -1,0 +1,8 @@
+2c2
+< """Round-3 copy (2026-12-02): glob adapted to runs/<stage>/<sub>/<product>/<model>/<task>/ layout; logic identical.
+---
+> """Round-3b copy (2026-12-02): glob adapted to runs/<stage>/<product>/<model>/<task>/ layout (4 levels); logic identical to round-3 copy.
+37c37
+<     for result_path in sorted((LOG_DIR / "runs").glob("*/*/*/*/*/result.json")):
+---
+>     for result_path in sorted((LOG_DIR / "runs").glob("*/*/*/*/result.json")):

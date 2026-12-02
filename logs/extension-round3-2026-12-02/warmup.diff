@@ -1,0 +1,38 @@
+--- ../r3-repeat-2026-11-25/warmup.py	2026-11-25 04:21:59.079901637 +0000
++++ warmup.py	2026-12-02 07:12:11.039038485 +0000
+@@ -2,7 +2,8 @@
+ """Warmup check for REBUILD-fix serving: poll /health until 200 with
+ shim_enabled=true AND adapters list containing helix-lora-realtool,
+ then GET /v1/models. Writes warmup_<product>.json + v1_models_<product>.json.
+-Usage: python3 warmup.py <endpoint-no-v1-suffix> <product>"""
++Usage: python3 warmup.py <endpoint-no-v1-suffix> <product> [required-adapter]
++Round-3 copy (2026-12-02): required adapter parameterized (default helix-lora-clean)."""
+ import json
+ import sys
+ import time
+@@ -21,6 +22,7 @@
+ def main():
+     endpoint = sys.argv[1].rstrip("/")
+     product = sys.argv[2]
++    required = sys.argv[3] if len(sys.argv) > 3 else "helix-lora-clean"
+     t0 = time.monotonic()
+     attempts = 0
+     last = None
+@@ -29,7 +31,7 @@
+         try:
+             status, last = get(endpoint + "/health", timeout=5)
+             if status == 200 and last.get("shim_enabled") is True and \
+-                    "helix-lora-realtool" in (last.get("adapters") or []):
++                    required in (last.get("adapters") or []):
+                 break
+         except Exception as e:
+             last = {"error": str(e)}
+@@ -47,7 +49,7 @@
+     ids = [m["id"] for m in models.get("data", [])]
+     print(f"WARMUP OK in {elapsed}s ({attempts} attempts): health={last}")
+     print("models:", ids)
+-    assert "helix-lora-realtool" in ids, "realtool model id missing from /v1/models"
++    assert required in ids, f"{required} model id missing from /v1/models"
+     assert "Qwen/Qwen2.5-Coder-7B-Instruct" in ids, "base model id missing"
+ 
+ 

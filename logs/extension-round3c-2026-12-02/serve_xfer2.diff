@@ -1,0 +1,19 @@
+69a70,72
+> # ROUND-3C FIX ROUND: second multi-harness adapter (2026-12-02)
+> XFER2_ADAPTER_SUBDIR = "helix-lora-xfer2"
+> XFER2_ADAPTER_NAME = "helix-lora-xfer2"
+596c599,600
+<                              (XFER_ADAPTER_SUBDIR, XFER_ADAPTER_NAME)):
+---
+>                              (XFER_ADAPTER_SUBDIR, XFER_ADAPTER_NAME),
+>                              (XFER2_ADAPTER_SUBDIR, XFER2_ADAPTER_NAME)):
+616a621,625
+>         if XFER2_ADAPTER_NAME not in self.served_adapters:
+>             raise RuntimeError(
+>                 f"ROUND-3C adapter missing: {XFER2_ADAPTER_SUBDIR} "
+>                 "not found on the adapters volume; refusing to serve."
+>             )
+641c650
+<                 "--max-loras", "4",
+---
+>                 "--max-loras", "5",

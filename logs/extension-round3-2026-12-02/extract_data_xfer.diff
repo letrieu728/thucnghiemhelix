@@ -1,0 +1,216 @@
+--- ../rebuild-fix-lora-tooluse/extract_data.py	2026-11-18 00:12:37.590013370 +0000
++++ extract_data_xfer.py	2026-12-02 08:09:06.449687900 +0000
+@@ -1,5 +1,20 @@
+ #!/usr/bin/env python3
+-"""Extract SFT/DPO training data for REBUILD-fix from real-harness traces.
++"""Round-3 copy (2026-12-02): extract SFT/DPO from the NEW multi-harness lcb
++trace collection (runs/pathB/collect/<product>/<arm>/<task>/) for
++helix-lora-xfer. Same extraction rules as the REBUILD-fix original (SFT =
++PASS + >=1 tool call; DPO = same task+harness, chosen PASS+tools, rejected
++FAIL+0 tools, same prompt sha; Hermes <tool_call> reconstruction; tool_result
++dropped; path normalization; shim-parse verified per example). Differences
++ONLY: (1) source = round-3 collection runs (opencode + hermes-agent, arms
++base/clean); (2) opencode part types handled: "custom" (harness step
++metadata, not model output) dropped, "reasoning" kept verbatim as text
++(all 60 reasoning parts in the 02/12 Phase-1 opencode runs were empty);
++(3) harness_source = actual product; (4) no hard 40/9 count gates (counts
++reported; the >=6-new-SFT yield gate is applied by the caller per DESIGN B3);
++(5) output dir data-xfer-new/; (6) shim imported from the deployed R3
++variant-C serve script (identical shim code).
++
++Extract SFT/DPO training data for REBUILD-fix from real-harness traces.
+ 
+ Design basis: DESIGN.md §3 (counts, sources, path normalization).
+ FORMAT NOTE (material, documented deviation from DESIGN.md §3 literal text):
+@@ -44,9 +59,9 @@
+ import sys
+ from pathlib import Path
+ 
+-STEP2 = Path("/home/hatch/workspace/helix-eval/logs/rebuild-driver-2026-11-15/runs")
+-VARIANT_C = Path("/home/hatch/workspace/helix-eval/logs/rebuild-step1-2026-11-15/variants/01_modal_vllm_rebuild_C.py")
+-OUT = Path("/home/hatch/workspace/helix-eval/logs/rebuild-fix-lora-tooluse/data")
++STEP2 = Path("/home/hatch/workspace/helix-eval/logs/extension-round3-2026-12-02/runs/pathB/collect")
++VARIANT_C = Path("/home/hatch/workspace/helix-eval/logs/r3-repeat-2026-11-25/01_modal_vllm_rebuild_C_clean.py")
++OUT = Path("/home/hatch/workspace/helix-eval/logs/extension-round3-2026-12-02/data-xfer-new")
+ OUT.mkdir(parents=True, exist_ok=True)
+ 
+ SYSTEM = "You are an expert autonomous software engineer. Write concise, optimal, robust, and well-tested code that precisely fulfills the user requirements."
+@@ -84,7 +99,7 @@
+     for part in entry.get("parts", []):
+         ptype = part.get("type")
+         part_types.append(ptype)
+-        if ptype == "text":
++        if ptype in ("text", "reasoning"):
+             chunks.append(normalize_text(part.get("text", ""), ws_prefix, counter))
+         elif ptype == "tool_call":
+             name = part["toolName"]
+@@ -97,7 +112,7 @@
+             payload = json.dumps({"name": name, "arguments": args},
+                                  ensure_ascii=False, separators=(",", ":"))
+             chunks.append(f"<tool_call>\n{payload}\n</tool_call>")
+-        elif ptype == "tool_result":
++        elif ptype in ("tool_result", "custom"):
+             continue
+         else:
+             raise ValueError(f"Unknown part type: {ptype}")
+@@ -106,19 +121,19 @@
+ 
+ def main():
+     extract_function_calls = load_shim()
+-    runs = {}  # (task_id, model_key) -> dict with result + paths
+-    for result_path in sorted(STEP2.glob("*/*/result.json")):
++    runs = {}  # (product, task_id, model_key) -> dict with result + paths
++    for result_path in sorted(STEP2.glob("*/*/*/result.json")):
+         result = json.loads(result_path.read_text())
+         run_dir = result_path.parent
+         stdout = json.loads((run_dir / "cli_stdout.json").read_text())
+-        runs[(result["task_id"], result["model_key"])] = {
++        runs[(result["product"], result["task_id"], result["model_key"])] = {
+             "result": result, "run_dir": run_dir, "stdout": stdout,
+         }
+-    print(f"Loaded {len(runs)} step-2 runs")
++    print(f"Loaded {len(runs)} collection runs")
+ 
+     # ---- SFT: PASS + >=1 tool call -------------------------------------
+     sft_records, manifest_sft = [], []
+-    for (task_id, model_key), rec in sorted(runs.items()):
++    for (product, task_id, model_key), rec in sorted(runs.items()):
+         result = rec["result"]
+         if result["classification"] != "PASS":
+             continue
+@@ -127,23 +142,23 @@
+         stdout = rec["stdout"]
+         assists = [e for e in stdout.get("transcript", []) if e.get("role") == "assistant"]
+         users = [e for e in stdout.get("transcript", []) if e.get("role") == "user"]
+-        assert len(assists) == 1 and len(users) == 1, (task_id, model_key)
++        assert len(assists) == 1 and len(users) == 1, (product, task_id, model_key)
+         prompt = users[0]["text"]
+         sha = hashlib.sha256(prompt.encode()).hexdigest()
+-        assert sha == result["prompt_sha256"], f"prompt sha mismatch {task_id} {model_key}"
++        assert sha == result["prompt_sha256"], f"prompt sha mismatch {product} {task_id} {model_key}"
+         counter = {"replacements": 0}
+         ws = workspace_prefix(result)
+         content, expected_calls, part_types = reconstruct_assistant(assists[0], ws, counter)
+-        assert content.strip(), f"empty reconstruction {task_id} {model_key}"
++        assert content.strip(), f"empty reconstruction {product} {task_id} {model_key}"
+         # Shim-parse verification: parsed calls must equal expected calls
+         parsed, _ = extract_function_calls(content, KNOWN_TOOLS)
+         parsed_simple = [{"name": c["name"], "arguments": c["arguments"]} for c in parsed]
+         assert parsed_simple == expected_calls, (
+-            f"shim parse mismatch {task_id} {model_key}:\nparsed={parsed_simple}\nexpected={expected_calls}")
++            f"shim parse mismatch {product} {task_id} {model_key}:\nparsed={parsed_simple}\nexpected={expected_calls}")
+         assert len(parsed_simple) >= 1
+         sft_records.append({
+             "task_id": task_id,
+-            "harness_source": "pi-mono",
++            "harness_source": product,
+             "steps": result["harness"]["steps"],
+             "source_model": model_key,
+             "source_run": str(rec["run_dir"]),
+@@ -154,21 +169,21 @@
+             ],
+         })
+         manifest_sft.append({
+-            "task_id": task_id, "source_model": model_key,
++            "task_id": task_id, "harness_source": product, "source_model": model_key,
+             "part_types": part_types, "n_tool_calls": len(expected_calls),
+             "tools": [c["name"] for c in expected_calls],
+             "path_replacements": counter["replacements"],
+             "assistant_chars": len(content),
+         })
+-    print(f"SFT candidates: {len(sft_records)} (expected 40)")
++    print(f"SFT candidates (new): {len(sft_records)}")
+ 
+     # ---- DPO: same task, chosen PASS+tools vs rejected FAIL+0 tools ----
+     dpo_records, manifest_dpo = [], []
+-    tasks = sorted({t for (t, _) in runs})
+-    for task_id in tasks:
++    tasks = sorted({(p, t) for (p, t, _) in runs})
++    for product, task_id in tasks:
+         pair = {}
+-        for model_key in ("base", "lora"):
+-            rec = runs.get((task_id, model_key))
++        for model_key in ("base", "clean"):
++            rec = runs.get((product, task_id, model_key))
+             if rec is None:
+                 continue
+             result = rec["result"]
+@@ -184,7 +199,7 @@
+             content, expected_calls, part_types = reconstruct_assistant(assists[0], ws, counter)
+             parsed, _ = extract_function_calls(content, KNOWN_TOOLS)
+             parsed_simple = [{"name": c["name"], "arguments": c["arguments"]} for c in parsed]
+-            assert parsed_simple == expected_calls, f"shim parse mismatch DPO {task_id} {model_key}"
++            assert parsed_simple == expected_calls, f"shim parse mismatch DPO {product} {task_id} {model_key}"
+             pair[model_key] = {
+                 "classification": result["classification"],
+                 "n_tool_calls": result["harness"]["n_tool_calls"],
+@@ -193,9 +208,9 @@
+             }
+         if len(pair) != 2:
+             continue
+-        b, l = pair["base"], pair["lora"]
++        b, l = pair["base"], pair["clean"]
+         if b["sha"] != l["sha"]:
+-            print(f"WARNING: prompt sha differs within task {task_id}; skipping pair")
++            print(f"WARNING: prompt sha differs within task {product} {task_id}; skipping pair")
+             continue
+         chosen = rejected = None
+         for cand in (b, l):
+@@ -209,32 +224,25 @@
+         assert chosen["content"] != rejected["content"]
+         dpo_records.append({
+             "task_id": task_id,
++            "harness_source": product,
+             "preference_type": "tool_use_contrast",
+             "system": SYSTEM,
+             "prompt": chosen["prompt"],
+             "chosen": chosen["content"],
+             "rejected": rejected["content"],
+-            "chosen_source": ("base" if chosen is b else "lora"),
+-            "rejected_source": ("base" if rejected is b else "lora"),
++            "chosen_source": ("base" if chosen is b else "clean"),
++            "rejected_source": ("base" if rejected is b else "clean"),
+             "chosen_run": chosen["run_dir"],
+             "rejected_run": rejected["run_dir"],
+         })
+         manifest_dpo.append({
+-            "task_id": task_id,
+-            "chosen_source": ("base" if chosen is b else "lora"),
+-            "rejected_source": ("base" if rejected is b else "lora"),
++            "task_id": task_id, "harness_source": product,
++            "chosen_source": ("base" if chosen is b else "clean"),
++            "rejected_source": ("base" if rejected is b else "clean"),
+             "chosen_part_types": chosen["part_types"],
+             "rejected_part_types": rejected["part_types"],
+         })
+-    print(f"DPO pairs: {len(dpo_records)} (expected 9)")
+-
+-    # ---- Hard count gates (DESIGN.md: stop and report if different) ----
+-    if len(sft_records) != 40:
+-        print(f"STOP: SFT count {len(sft_records)} != 40", file=sys.stderr)
+-        sys.exit(2)
+-    if len(dpo_records) != 9:
+-        print(f"STOP: DPO count {len(dpo_records)} != 9", file=sys.stderr)
+-        sys.exit(2)
++    print(f"DPO pairs (new): {len(dpo_records)}")
+ 
+     with open(OUT / "sft_data.jsonl", "w", encoding="utf-8") as f:
+         for rec in sft_records:
+@@ -246,14 +254,14 @@
+         "format_note": "Assistant content = model-generated parts only (text verbatim + tool calls in Hermes <tool_call> format); tool_result parts dropped; workspace absolute paths normalized to relative. See script header for evidence. Shim-parse verified per example against structured parts.",
+         "system_prompt": SYSTEM,
+         "known_tools": KNOWN_TOOLS,
+-        "excluded": "1 hermes-agent PASS trace excluded per DESIGN.md §3 (different harness, n=1).",
++        "excluded": "none at extraction; yield gate applied by caller (DESIGN B3: >=6 new SFT).",
+         "sft_count": len(sft_records),
+         "dpo_count": len(dpo_records),
+         "sft": manifest_sft,
+         "dpo": manifest_dpo,
+     }
+-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+-    print(f"Wrote {OUT}/sft_data.jsonl, dpo_pairs.jsonl, manifest.json")
++    (OUT / "manifest_new.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
++    print(f"Wrote {OUT}/sft_data.jsonl, dpo_pairs.jsonl, manifest_new.json")
+ 
+ 
+ if __name__ == "__main__":

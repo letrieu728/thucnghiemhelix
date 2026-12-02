@@ -1,0 +1,124 @@
+{
+  "format_note": "Assistant content = model-generated parts only (text verbatim + tool calls in Hermes <tool_call> format); tool_result parts dropped; workspace absolute paths normalized to relative. See script header for evidence. Shim-parse verified per example against structured parts.",
+  "system_prompt": "You are an expert autonomous software engineer. Write concise, optimal, robust, and well-tested code that precisely fulfills the user requirements.",
+  "known_tools": [
+    "bash",
+    "edit",
+    "read",
+    "write"
+  ],
+  "excluded": "none at extraction; yield gate applied by caller (DESIGN B3: >=6 new SFT).",
+  "sft_count": 4,
+  "dpo_count": 2,
+  "sft": [
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 1,
+      "tools": [
+        "write"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 797
+    },
+    {
+      "task_id": "lcb_007_climbing_stairs",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 2,
+      "assistant_chars": 2111
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1361
+    },
+    {
+      "task_id": "lcb_017_merge_k_sorted_lists",
+      "harness_source": "hermes-agent",
+      "source_model": "clean",
+      "part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "n_tool_calls": 2,
+      "tools": [
+        "write",
+        "bash"
+      ],
+      "path_replacements": 1,
+      "assistant_chars": 1492
+    }
+  ],
+  "dpo": [
+    {
+      "task_id": "lcb_005_binary_search",
+      "harness_source": "hermes-agent",
+      "chosen_source": "clean",
+      "rejected_source": "base",
+      "chosen_part_types": [
+        "tool_call",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    },
+    {
+      "task_id": "lcb_010_number_of_islands",
+      "harness_source": "hermes-agent",
+      "chosen_source": "clean",
+      "rejected_source": "base",
+      "chosen_part_types": [
+        "text",
+        "tool_call",
+        "tool_call",
+        "tool_result",
+        "tool_result",
+        "text"
+      ],
+      "rejected_part_types": [
+        "text"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+--- ../r3-repeat-2026-11-25/01_modal_vllm_rebuild_C_clean.py	2026-11-25 04:21:59.079859794 +0000
++++ 01_modal_vllm_rebuild_C_xfer.py	2026-12-02 08:09:06.484245978 +0000
+@@ -22,6 +22,13 @@
+ Serves: base Qwen/Qwen2.5-Coder-7B-Instruct + LoRA alias "helix-lora"
+ from volume helix-adapters/helix-lora-final (round-2 adapter, verified).
+ 
++XFER COPY (2026-12-02): identical to the O2-clean copy EXCEPT the serving
++list gains one more adapter: also serves LoRA alias "helix-lora-xfer"
++from volume helix-adapters/helix-lora-xfer (round-3 multi-harness
++adapter). --max-loras raised 3 -> 4 so all four adapters load. Proxy,
++shim, flags, and base model unchanged. The O2-clean file is untouched;
++this copy deploys under the same app name (helix-vllm-engine).
++
+ O2-CLEAN COPY (2026-11-20): identical to the REBUILD-fix copy EXCEPT the
+ serving list gains one more adapter: also serves LoRA alias
+ "helix-lora-clean" from volume helix-adapters/helix-lora-clean (trained
+@@ -57,6 +64,9 @@
+ # O2-CLEAN: clean adapter trained from lcb_*-only subset of fix data (20/11)
+ CLEAN_ADAPTER_SUBDIR = "helix-lora-clean"
+ CLEAN_ADAPTER_NAME = "helix-lora-clean"
++# ROUND-3: multi-harness transfer adapter (2026-12-02)
++XFER_ADAPTER_SUBDIR = "helix-lora-xfer"
++XFER_ADAPTER_NAME = "helix-lora-xfer"
+ 
+ # Variant flag: False = proxy fix only (variant A). True = + tool-call shim
+ # (variant C). The ONLY intended difference between variants A and C.
+@@ -582,7 +592,8 @@
+         modules = []
+         for subdir, name in ((LORA_ADAPTER_SUBDIR, LORA_ADAPTER_NAME),
+                              (REALTOOL_ADAPTER_SUBDIR, REALTOOL_ADAPTER_NAME),
+-                             (CLEAN_ADAPTER_SUBDIR, CLEAN_ADAPTER_NAME)):
++                             (CLEAN_ADAPTER_SUBDIR, CLEAN_ADAPTER_NAME),
++                             (XFER_ADAPTER_SUBDIR, XFER_ADAPTER_NAME)):
+             lora_path = os.path.join(ADAPTERS_MOUNT_PATH, subdir)
+             if os.path.isfile(os.path.join(lora_path, "adapter_config.json")):
+                 modules.append((name, lora_path))
+@@ -598,6 +609,11 @@
+                 f"O2-CLEAN adapter missing: {CLEAN_ADAPTER_SUBDIR} "
+                 "not found on the adapters volume; refusing to serve."
+             )
++        if XFER_ADAPTER_NAME not in self.served_adapters:
++            raise RuntimeError(
++                f"ROUND-3 adapter missing: {XFER_ADAPTER_SUBDIR} "
++                "not found on the adapters volume; refusing to serve."
++            )
+ 
+         cmd = [
+             "vllm", "serve", MODEL_NAME,
+@@ -622,7 +638,7 @@
+             )
+             cmd += [
+                 "--enable-lora",
+-                "--max-loras", "3",
++                "--max-loras", "4",
+                 "--max-lora-rank", "64",
+                 "--lora-modules",
+             ] + [f"{name}={path}" for name, path in modules]

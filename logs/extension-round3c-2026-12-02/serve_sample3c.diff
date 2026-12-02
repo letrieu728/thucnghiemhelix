@@ -1,0 +1,16 @@
+791a792,800
+>         # ROUND-3C SAMPLING VARIANT (2026-12-02): force temperature=0.7 for
+>         # helix-lora-xfer and helix-lora-clean requests ONLY (rejection
+>         # sampling, collection round 3 stages 3b/3c). All other models pass
+>         # through unchanged. Deployed only during sampling stages; the
+>         # standard xfer script is used for stage 3a (temp 0.0) and the
+>         # xfer2 script for eval. See ADDENDUM.md in
+>         # extension-round3c-2026-12-02/.
+>         if payload.get("model") in ("helix-lora-xfer", "helix-lora-clean"):
+>             payload["temperature"] = 0.7
+823c832
+<             "[proxy] chat_completions model=%s tools=%s stream=%s shim_calls=%d normalized_keys=%d"
+---
+>             "[proxy] chat_completions model=%s tools=%s stream=%s shim_calls=%d normalized_keys=%d temperature=%s"
+829a839
+>                 payload.get("temperature"),

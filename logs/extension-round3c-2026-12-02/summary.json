@@ -1,0 +1,837 @@
+{
+  "generated_from": "raw result.json trees (see RUN_REGISTRY.md)",
+  "design": "DESIGN.md (extension-round3-prep) + ADDENDUM.md (extension-round3c), both pre-registered 2026-12-02",
+  "collection_round3": {
+    "stages": {
+      "opencode": {
+        "xfer-t0": {
+          "pass": 5,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 10,
+          "pass_rate": 0.25,
+          "pass_ci95": [
+            0.11186170140766569,
+            0.468700877618744
+          ],
+          "text_only_rate": 0.5,
+          "text_only_ci95": [
+            0.2992980081982123,
+            0.7007019918017877
+          ],
+          "pass_with_tools": 5,
+          "method": "xfer temp 0.0"
+        },
+        "xfer07-s1": {
+          "pass": 3,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 12,
+          "pass_rate": 0.15,
+          "pass_ci95": [
+            0.052368745896216595,
+            0.36041886474075696
+          ],
+          "text_only_rate": 0.6,
+          "text_only_ci95": [
+            0.3865815007622531,
+            0.781193467627183
+          ],
+          "pass_with_tools": 3,
+          "method": "xfer temp 0.7 s1"
+        },
+        "xfer07-s2": {
+          "pass": 8,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 10,
+          "pass_rate": 0.4,
+          "pass_ci95": [
+            0.21880653237281705,
+            0.6134184992377469
+          ],
+          "text_only_rate": 0.5,
+          "text_only_ci95": [
+            0.2992980081982123,
+            0.7007019918017877
+          ],
+          "pass_with_tools": 8,
+          "method": "xfer temp 0.7 s2"
+        },
+        "clean07-s1": {
+          "pass": 1,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 18,
+          "pass_rate": 0.05,
+          "pass_ci95": [
+            0.008881448800795402,
+            0.23613119344674205
+          ],
+          "text_only_rate": 0.9,
+          "text_only_ci95": [
+            0.6989663547715128,
+            0.9721335187862319
+          ],
+          "pass_with_tools": 1,
+          "method": "clean temp 0.7 s1"
+        },
+        "clean07-s2": {
+          "pass": 0,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 17,
+          "pass_rate": 0.0,
+          "pass_ci95": [
+            0.0,
+            0.16112515805281938
+          ],
+          "text_only_rate": 0.85,
+          "text_only_ci95": [
+            0.6395811352592431,
+            0.9476312541037835
+          ],
+          "pass_with_tools": 0,
+          "method": "clean temp 0.7 s2"
+        }
+      },
+      "hermes-agent": {
+        "xfer-t0": {
+          "pass": 11,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 5,
+          "pass_rate": 0.55,
+          "pass_ci95": [
+            0.34208534245034233,
+            0.7418021417443759
+          ],
+          "text_only_rate": 0.25,
+          "text_only_ci95": [
+            0.11186170140766569,
+            0.468700877618744
+          ],
+          "pass_with_tools": 11,
+          "method": "xfer temp 0.0"
+        },
+        "xfer07-s1": {
+          "pass": 8,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 9,
+          "pass_rate": 0.4,
+          "pass_ci95": [
+            0.21880653237281705,
+            0.6134184992377469
+          ],
+          "text_only_rate": 0.45,
+          "text_only_ci95": [
+            0.2581978582556243,
+            0.6579146575496577
+          ],
+          "pass_with_tools": 8,
+          "method": "xfer temp 0.7 s1"
+        },
+        "xfer07-s2": {
+          "pass": 9,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 5,
+          "pass_rate": 0.45,
+          "pass_ci95": [
+            0.2581978582556243,
+            0.6579146575496577
+          ],
+          "text_only_rate": 0.25,
+          "text_only_ci95": [
+            0.11186170140766569,
+            0.468700877618744
+          ],
+          "pass_with_tools": 9,
+          "method": "xfer temp 0.7 s2"
+        },
+        "clean07-s1": {
+          "pass": 3,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 16,
+          "pass_rate": 0.15,
+          "pass_ci95": [
+            0.052368745896216595,
+            0.36041886474075696
+          ],
+          "text_only_rate": 0.8,
+          "text_only_ci95": [
+            0.5839825677481064,
+            0.919342337420202
+          ],
+          "pass_with_tools": 3,
+          "method": "clean temp 0.7 s1"
+        },
+        "clean07-s2": {
+          "pass": 2,
+          "scored": 20,
+          "infra": 0,
+          "text_only": 11,
+          "pass_rate": 0.1,
+          "pass_ci95": [
+            0.027866481213768224,
+            0.3010336452284873
+          ],
+          "text_only_rate": 0.55,
+          "text_only_ci95": [
+            0.34208534245034233,
+            0.7418021417443759
+          ],
+          "pass_with_tools": 2,
+          "method": "clean temp 0.7 s2"
+        }
+      }
+    },
+    "total_cells": 200,
+    "new3_sft": 50,
+    "new3_sft_by_harness": {
+      "hermes-agent": 33,
+      "opencode": 17
+    },
+    "new3_sft_by_arm_tag": {
+      "xfer-t0": 16,
+      "xfer07-s1": 11,
+      "xfer07-s2": 17,
+      "clean07-s2": 2,
+      "clean07-s1": 4
+    },
+    "new3_dpo": 25,
+    "new3_dpo_by_harness": {
+      "hermes-agent": 13,
+      "opencode": 12
+    },
+    "round3b_multi_harness_sft": 13,
+    "cumulative_multi_harness_sft": 63,
+    "yield_gate_threshold_new": 10,
+    "yield_gate_passed": true,
+    "verdict": "gate PASSED -> training proceeded"
+  },
+  "training_xfer2": {
+    "source": "/home/hatch/workspace/helix-eval/logs/extension-round3c-2026-12-02/training_runs/20261202T143026-f5dc791a/loss_history.json",
+    "run_id": "20261202T143026-f5dc791a",
+    "n_logged_steps": 45,
+    "sft_steps": 33,
+    "sft_loss_first": 1.2831,
+    "sft_loss_last": 0.2637,
+    "dpo_steps": 12,
+    "dpo_loss_first": 0.6931,
+    "dpo_loss_last": 0.4335,
+    "adapter": "helix-lora-xfer2 (volume helix-adapters)",
+    "data": "data-xfer2/ (round-3b data-xfer 37+7 + round-3 new; see data-xfer2/manifest.json)"
+  },
+  "eval_540": {
+    "pi-mono": {
+      "repeats": {
+        "r1": {
+          "base": {
+            "pass": 24,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 1,
+            "pass_rate": 0.8,
+            "pass_ci95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ],
+            "text_only_rate": 0.03333333333333333,
+            "text_only_ci95": [
+              0.005908590381612455,
+              0.16670390991409173
+            ]
+          },
+          "xfer": {
+            "pass": 27,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 0,
+            "pass_rate": 0.9,
+            "pass_ci95": [
+              0.7437891742081593,
+              0.9654001112526658
+            ],
+            "text_only_rate": 0.0,
+            "text_only_ci95": [
+              0.0,
+              0.11351339317396876
+            ]
+          },
+          "xfer2": {
+            "pass": 27,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 0,
+            "pass_rate": 0.9,
+            "pass_ci95": [
+              0.7437891742081593,
+              0.9654001112526658
+            ],
+            "text_only_rate": 0.0,
+            "text_only_ci95": [
+              0.0,
+              0.11351339317396876
+            ]
+          }
+        },
+        "r2": {
+          "base": {
+            "pass": 21,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 2,
+            "pass_rate": 0.7,
+            "pass_ci95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ],
+            "text_only_rate": 0.06666666666666667,
+            "text_only_ci95": [
+              0.018477023791270378,
+              0.2132345836261692
+            ]
+          },
+          "xfer": {
+            "pass": 24,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 0,
+            "pass_rate": 0.8,
+            "pass_ci95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ],
+            "text_only_rate": 0.0,
+            "text_only_ci95": [
+              0.0,
+              0.11351339317396876
+            ]
+          },
+          "xfer2": {
+            "pass": 24,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 1,
+            "pass_rate": 0.8,
+            "pass_ci95": [
+              0.6269430358685175,
+              0.9049489282271013
+            ],
+            "text_only_rate": 0.03333333333333333,
+            "text_only_ci95": [
+              0.005908590381612455,
+              0.16670390991409173
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "base": {
+          "pass": 45,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 3,
+          "pass_rate": 0.75,
+          "pass_ci95": [
+            0.6276792992295218,
+            0.8422347746994333
+          ],
+          "text_only_rate": 0.05,
+          "text_only_ci95": [
+            0.01714950216439568,
+            0.1370051647634852
+          ]
+        },
+        "xfer": {
+          "pass": 51,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 0,
+          "pass_rate": 0.85,
+          "pass_ci95": [
+            0.7388541093022145,
+            0.9190255941983225
+          ],
+          "text_only_rate": 0.0,
+          "text_only_ci95": [
+            0.0,
+            0.06017185214208986
+          ]
+        },
+        "xfer2": {
+          "pass": 51,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 1,
+          "pass_rate": 0.85,
+          "pass_ci95": [
+            0.7388541093022145,
+            0.9190255941983225
+          ],
+          "text_only_rate": 0.016666666666666666,
+          "text_only_ci95": [
+            0.0029481597947862495,
+            0.08855129727590061
+          ]
+        }
+      },
+      "paired": {
+        "xfer2_vs_xfer": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 2,
+              "b_only_wins": 2,
+              "mcnemar_p": 1.0
+            },
+            "r2": {
+              "a_only_wins": 3,
+              "b_only_wins": 3,
+              "mcnemar_p": 1.0
+            }
+          },
+          "pooled": {
+            "a_only_wins": 5,
+            "b_only_wins": 5,
+            "mcnemar_p": 1.0,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        },
+        "xfer2_vs_base": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 4,
+              "b_only_wins": 1,
+              "mcnemar_p": 0.375
+            },
+            "r2": {
+              "a_only_wins": 7,
+              "b_only_wins": 4,
+              "mcnemar_p": 0.548828125
+            }
+          },
+          "pooled": {
+            "a_only_wins": 11,
+            "b_only_wins": 5,
+            "mcnemar_p": 0.210113525390625,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        }
+      }
+    },
+    "opencode": {
+      "repeats": {
+        "r1": {
+          "base": {
+            "pass": 0,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 30,
+            "pass_rate": 0.0,
+            "pass_ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "text_only_rate": 1.0,
+            "text_only_ci95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ]
+          },
+          "xfer": {
+            "pass": 7,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 17,
+            "pass_rate": 0.23333333333333334,
+            "pass_ci95": [
+              0.11792388144489496,
+              0.40928326158122164
+            ],
+            "text_only_rate": 0.5666666666666667,
+            "text_only_ci95": [
+              0.3919730700081361,
+              0.7262251442353347
+            ]
+          },
+          "xfer2": {
+            "pass": 12,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 6,
+            "pass_rate": 0.4,
+            "pass_ci95": [
+              0.24590628116801852,
+              0.5767963974667752
+            ],
+            "text_only_rate": 0.2,
+            "text_only_ci95": [
+              0.0950510717728987,
+              0.3730569641314825
+            ]
+          }
+        },
+        "r2": {
+          "base": {
+            "pass": 0,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 30,
+            "pass_rate": 0.0,
+            "pass_ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "text_only_rate": 1.0,
+            "text_only_ci95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ]
+          },
+          "xfer": {
+            "pass": 9,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 15,
+            "pass_rate": 0.3,
+            "pass_ci95": [
+              0.16664748268243793,
+              0.47875787458714947
+            ],
+            "text_only_rate": 0.5,
+            "text_only_ci95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ]
+          },
+          "xfer2": {
+            "pass": 19,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 8,
+            "pass_rate": 0.6333333333333333,
+            "pass_ci95": [
+              0.4551356365479487,
+              0.7812607919389929
+            ],
+            "text_only_rate": 0.26666666666666666,
+            "text_only_ci95": [
+              0.14182663319596317,
+              0.4444796169518888
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "base": {
+          "pass": 0,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 60,
+          "pass_rate": 0.0,
+          "pass_ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "text_only_rate": 1.0,
+          "text_only_ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ]
+        },
+        "xfer": {
+          "pass": 16,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 32,
+          "pass_rate": 0.26666666666666666,
+          "pass_ci95": [
+            0.17132640003280553,
+            0.39008713096683645
+          ],
+          "text_only_rate": 0.5333333333333333,
+          "text_only_ci95": [
+            0.4089342702715789,
+            0.6537209395856151
+          ]
+        },
+        "xfer2": {
+          "pass": 31,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 14,
+          "pass_rate": 0.5166666666666667,
+          "pass_ci95": [
+            0.39307810032592494,
+            0.6382495046026722
+          ],
+          "text_only_rate": 0.23333333333333334,
+          "text_only_ci95": [
+            0.1443956173664283,
+            0.35436270377601964
+          ]
+        }
+      },
+      "paired": {
+        "xfer2_vs_xfer": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 9,
+              "b_only_wins": 4,
+              "mcnemar_p": 0.266845703125
+            },
+            "r2": {
+              "a_only_wins": 12,
+              "b_only_wins": 2,
+              "mcnemar_p": 0.012939453125
+            }
+          },
+          "pooled": {
+            "a_only_wins": 21,
+            "b_only_wins": 6,
+            "mcnemar_p": 0.005924612283706665,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        },
+        "xfer2_vs_base": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 12,
+              "b_only_wins": 0,
+              "mcnemar_p": 0.00048828125
+            },
+            "r2": {
+              "a_only_wins": 19,
+              "b_only_wins": 0,
+              "mcnemar_p": 3.814697265625e-06
+            }
+          },
+          "pooled": {
+            "a_only_wins": 31,
+            "b_only_wins": 0,
+            "mcnemar_p": 9.313225746154785e-10,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        }
+      }
+    },
+    "hermes-agent": {
+      "repeats": {
+        "r1": {
+          "base": {
+            "pass": 2,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 18,
+            "pass_rate": 0.06666666666666667,
+            "pass_ci95": [
+              0.018477023791270378,
+              0.2132345836261692
+            ],
+            "text_only_rate": 0.6,
+            "text_only_ci95": [
+              0.42320360253322475,
+              0.7540937188319815
+            ]
+          },
+          "xfer": {
+            "pass": 13,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 13,
+            "pass_rate": 0.43333333333333335,
+            "pass_ci95": [
+              0.2737748557646652,
+              0.6080269299918639
+            ],
+            "text_only_rate": 0.43333333333333335,
+            "text_only_ci95": [
+              0.2737748557646652,
+              0.6080269299918639
+            ]
+          },
+          "xfer2": {
+            "pass": 15,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 10,
+            "pass_rate": 0.5,
+            "pass_ci95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ],
+            "text_only_rate": 0.3333333333333333,
+            "text_only_ci95": [
+              0.19230498083676134,
+              0.5121994835545616
+            ]
+          }
+        },
+        "r2": {
+          "base": {
+            "pass": 5,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 21,
+            "pass_rate": 0.16666666666666666,
+            "pass_ci95": [
+              0.0733654237184855,
+              0.3356435050641603
+            ],
+            "text_only_rate": 0.7,
+            "text_only_ci95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          },
+          "xfer": {
+            "pass": 14,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 12,
+            "pass_rate": 0.4666666666666667,
+            "pass_ci95": [
+              0.30232388907699753,
+              0.638577003801267
+            ],
+            "text_only_rate": 0.4,
+            "text_only_ci95": [
+              0.24590628116801852,
+              0.5767963974667752
+            ]
+          },
+          "xfer2": {
+            "pass": 20,
+            "scored": 30,
+            "infra": 0,
+            "text_only": 6,
+            "pass_rate": 0.6666666666666666,
+            "pass_ci95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ],
+            "text_only_rate": 0.2,
+            "text_only_ci95": [
+              0.0950510717728987,
+              0.3730569641314825
+            ]
+          }
+        }
+      },
+      "pooled": {
+        "base": {
+          "pass": 7,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 39,
+          "pass_rate": 0.11666666666666667,
+          "pass_ci95": [
+            0.0576772064005603,
+            0.2217878802417086
+          ],
+          "text_only_rate": 0.65,
+          "text_only_ci95": [
+            0.5236261884175486,
+            0.7583222559398244
+          ]
+        },
+        "xfer": {
+          "pass": 27,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 25,
+          "pass_rate": 0.45,
+          "pass_ci95": [
+            0.3309365440675524,
+            0.5750806411466566
+          ],
+          "text_only_rate": 0.4166666666666667,
+          "text_only_ci95": [
+            0.30064278558341617,
+            0.5427191897735989
+          ]
+        },
+        "xfer2": {
+          "pass": 35,
+          "scored": 60,
+          "infra": 0,
+          "text_only": 16,
+          "pass_rate": 0.5833333333333334,
+          "pass_ci95": [
+            0.45728081022640116,
+            0.6993572144165838
+          ],
+          "text_only_rate": 0.26666666666666666,
+          "text_only_ci95": [
+            0.17132640003280553,
+            0.39008713096683645
+          ]
+        }
+      },
+      "paired": {
+        "xfer2_vs_xfer": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 9,
+              "b_only_wins": 7,
+              "mcnemar_p": 0.803619384765625
+            },
+            "r2": {
+              "a_only_wins": 11,
+              "b_only_wins": 5,
+              "mcnemar_p": 0.210113525390625
+            }
+          },
+          "pooled": {
+            "a_only_wins": 20,
+            "b_only_wins": 12,
+            "mcnemar_p": 0.21532714972272515,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        },
+        "xfer2_vs_base": {
+          "per_repeat": {
+            "r1": {
+              "a_only_wins": 14,
+              "b_only_wins": 1,
+              "mcnemar_p": 0.0009765625
+            },
+            "r2": {
+              "a_only_wins": 18,
+              "b_only_wins": 3,
+              "mcnemar_p": 0.0014896392822265625
+            }
+          },
+          "pooled": {
+            "a_only_wins": 32,
+            "b_only_wins": 4,
+            "mcnemar_p": 1.941574737429619e-06,
+            "note": "unit = task x repeat (60 pairs); repeats reuse the same 30 tasks (correlation caveat)"
+          }
+        }
+      }
+    },
+    "criteria_ADDENDUM_S4": {
+      "hermes-agent": {
+        "pass_xfer2_ge_xfer": true,
+        "textonly_xfer2_le_xfer": true,
+        "met": true
+      },
+      "opencode": {
+        "pass_xfer2_ge_xfer": true,
+        "textonly_xfer2_le_xfer": true,
+        "met": true
+      },
+      "pi-mono_no_regression": {
+        "pass_xfer2_ge_xfer": true,
+        "textonly_xfer2": 1,
+        "textonly_xfer": 0,
+        "met": true
+      },
+      "all_met": true
+    }
+  }
+}

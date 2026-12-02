@@ -1,0 +1,8 @@
+2c2
+< """Round-3b copy (2026-12-02): glob adapted to runs/<stage>/<product>/<model>/<task>/ layout (4 levels); logic identical to round-3 copy.
+---
+> """Round-3c copy (2026-12-02): identical to the round-3b copy (glob runs/<stage>/<product>/<model>/<task>/, 4 levels) except it imports run_driver_r3c (same run_test_cases).
+24c24
+< import run_driver as drv
+---
+> import run_driver_r3c as drv
