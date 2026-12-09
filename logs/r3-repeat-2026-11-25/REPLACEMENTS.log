@@ -1,2 +1,0 @@
-2026-11-25T05:04:38+00:00 model=clean task=held3_009_coin_change archived=held3_009_coin_change.attempt1 reason=provider 500 harness_error - INFRA rerun 1 of max 2, DESIGN section 5
-2026-11-25T05:05:05+00:00 model=clean task=held3_011_letter_combinations archived=held3_011_letter_combinations.attempt1 reason=provider 500 harness_error - INFRA rerun 2 of max 2, DESIGN section 5
