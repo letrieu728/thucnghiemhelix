@@ -1,6 +1,0 @@
-2026-12-02T10:02:55+00:00 model=realtool task=lcb_009_word_break archived=lcb_009_word_break.attempt1 reason=harness_error (INFRA first attempt, stage 2a)
-2026-12-02T11:17:21+00:00 model=clean task=held4_002_best_time_stock archived=held4_002_best_time_stock.attempt1 reason=harness_error (INFRA first attempt, eval pi-mono clean)
-2026-12-02T11:17:54+00:00 model=xfer task=held3_006_longest_substring_no_repeat archived=held3_006_longest_substring_no_repeat.attempt1 reason=harness_error (INFRA first attempt, eval pi-mono xfer)
-2026-12-02T11:18:19+00:00 model=xfer task=held4_002_best_time_stock archived=held4_002_best_time_stock.attempt1 reason=harness_error (INFRA first attempt, eval pi-mono xfer)
-2026-12-02T11:18:45+00:00 model=xfer task=held4_003_longest_common_prefix archived=held4_003_longest_common_prefix.attempt1 reason=harness_error (INFRA first attempt, eval pi-mono xfer)
-2026-12-02T12:38:56+00:00 model=xfer task=held3_011_letter_combinations archived=held3_011_letter_combinations.attempt1 reason=harness_error (INFRA first attempt, eval hermes-agent xfer)
